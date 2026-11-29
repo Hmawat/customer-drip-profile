@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-rw/hVg+BREHGMPdH7ML4DafWk5F12lAe/ViklcfZWfI=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-Mb0OBD+x93PMn/N5cBTIRnI5WJ2KrdMZS0msvxPcupc=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer Drip Profile</title>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-rw/hVg+BREHGMPdH7ML4DafWk5F12lAe/ViklcfZWfI=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-edMnvoVa9qQ3WxamuqmcuPdwmwOXDViSf928fcToTmU=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
 const BRANCH_PATH=/^\/fundamental(?:\/?$|\/customer\/)/.test(route.pathname)?'/fundamental/':'';
@@ -1415,6 +1415,32 @@ body:is([data-account-role="viewer"],[data-account-role="barista"]) :is(.quick,[
   .users-table :is(th,td){border:0;padding:2px}
   .users-table tbody th,.users-table td:last-child{grid-column:1/-1}
   .users-table td[data-label]::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--mute)}
+}
+
+.hs-filters{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:12px;padding:16px}
+.hs-filters .f{flex:0 1 160px;min-width:0}
+.hs-filters :is(input,select){min-height:42px;max-width:100%}
+.hs-empty{text-align:center}
+@media(max-width:680px){
+  .hs-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+  .hs-filters .acts{grid-column:1/-1}
+  .hs-filters input[type=date]{width:100%;min-width:0}
+  .hs-table,.hs-table tbody{display:block}
+  .hs-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .hs-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:14px;margin-bottom:12px;background:#fff;border-radius:var(--r);box-shadow:var(--sh)}
+  .hs-table td{display:block;min-width:0;border:0;padding:0;overflow-wrap:anywhere}
+  .hs-table td:nth-child(3){grid-column:1/-1;grid-row:1;font-weight:650}
+  .hs-table td[data-label]::before{content:attr(data-label);display:block;color:var(--mute);font-size:.75rem;font-weight:400}
+  .hs-table td:last-child{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line)}
+  .hs-table .chip{min-height:44px;white-space:normal;text-align:center;justify-content:center}
+  .ci-sets,.set2{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .cols>div{min-width:0}
+  #app>.top{padding-inline:12px;gap:8px}
+}
+@media(max-width:400px){
+  .hs-filters,.sec>.row{grid-template-columns:minmax(0,1fr)}
+  .li-pad{grid-template-columns:repeat(3,minmax(0,76px));gap:12px}
+  .li-pad .li-k{max-width:100%}
 }
 </style>
 </head><body>
@@ -3880,11 +3906,53 @@ const cmpHtml=()=>{
   const hd=s=>esc(D.fmtDate(s.createdAt))+'<br><span class="cap">'+esc(s.customer||'-')+'</span>';
   return '<section class="sec"><h2>'+T('hs.cmp.h')+'</h2><div class="scroll"><table class="hist"><thead><tr><th></th><th class="lbl">'+hd(a[0])+'</th><th class="lbl">'+hd(a[1])+'</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="cap">'+T('hs.cmp.diff')+'</p><div class="acts"><button class="chip" data-act="cmpclear">'+T('hs.cmp.clear')+'</button></div></section>';
 };
+const historyZone='Asia/Bangkok';
+const historyDateKey=new Intl.DateTimeFormat('en-CA',{timeZone:historyZone,year:'numeric',month:'2-digit',day:'2-digit'});
+const historyDateLabel=new Intl.DateTimeFormat('en-GB',{timeZone:historyZone,dateStyle:'medium',timeStyle:'short'});
+const monthLabel=new Intl.DateTimeFormat('en-GB',{timeZone:historyZone,month:'long',year:'numeric'});
+const historyDay=value=>{
+  if(value==null||value==='')return '';
+  const date=new Date(value);
+  if(!Number.isFinite(date.getTime()))return '';
+  const parts=Object.fromEntries(historyDateKey.formatToParts(date).map(({type,value})=>[type,value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+};
+const historyFilter={mode:'all',person:'',month:'',day:'',start:'',end:''};
+const filterHistory=(snaps,filter)=>snaps.filter(s=>{
+  if(filter.person&&(s.barista||'')!==filter.person)return false;
+  if(filter.mode==='month'&&filter.month)return historyDay(s.createdAt).startsWith(filter.month+'-');
+  if(filter.mode==='day'&&filter.day)return historyDay(s.createdAt)===filter.day;
+  if(filter.mode==='range'&&(filter.start||filter.end)){
+    const day=historyDay(s.createdAt);
+    return !!day&&(!filter.start||day>=filter.start)&&(!filter.end||day<=filter.end);
+  }
+  return true;
+});
+const historyFiltersHtml=snaps=>{
+  const f=historyFilter;
+  const months=[...new Set(snaps.map(s=>historyDay(s.createdAt).slice(0,7)).filter(Boolean))].sort().reverse();
+  const people=[...new Set(snaps.map(s=>s.barista).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
+  const opt=(values,selected)=>values.map(([value,label])=>'<option value="'+esc(value)+'"'+(value===selected?' selected':'')+'>'+esc(label)+'</option>').join('');
+  const select=(key,label,values)=>'<div class="f"><label class="lbl" for="hs-'+key+'">'+label+'</label><select id="hs-'+key+'" data-hs-filter="'+key+'">'+opt(values,f[key])+'</select></div>';
+  const date=(key,label)=>'<div class="f"><label class="lbl" for="hs-'+key+'">'+label+'</label><input id="hs-'+key+'" data-hs-filter="'+key+'" type="date" value="'+esc(f[key])+'"></div>';
+  return '<section class="sec hs-filters" aria-label="Recipe history filters">'+
+    select('mode','Period',[['all','All dates'],['month','Month and year'],['day','Specific date'],['range','Date range']])+
+    select('person','Barista',[['','All baristas'],...people.map(name=>[name,name])])+
+    (f.mode==='month'?select('month','Month and year',[['','Choose a month'],...months.map(m=>[m,monthLabel.format(new Date(m+'-01T00:00:00Z'))])]):
+      f.mode==='day'?date('day','Date'):f.mode==='range'?date('start','From')+date('end','To'):'')+
+    '<div class="acts"><button class="btn ghost" data-act="hs-clear">Clear filters</button></div></section>';
+};
 const viewHistory=()=>{
-  const cb=curBarista(),shown=mineOnly('hs')?D.S.snaps.filter(s=>D.account&&s.ownerUsername?s.ownerUsername===D.account.username:(s.barista||'')===cb||(!!BRANCH_PATH===false&&!!D.account?.nativeName&&s.barista===D.account.nativeName)):D.S.snaps;
-  const rows=shown.map(s=>'<tr><td>'+esc(D.fmtDate(s.createdAt))+'</td><td>'+esc(s.customer||'-')+'</td><td>'+esc(s.bean.name)+'</td><td>'+esc(D.dName(s.dripper))+'</td><td>'+esc(s.barista||'-')+'</td><td><div class="acts"><button class="chip" data-act="open" data-id="'+s.id+'">'+T('hs.view')+'</button><button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button><button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
+  const cb=curBarista(),eligible=mineOnly('hs')?D.S.snaps.filter(s=>D.account&&s.ownerUsername?s.ownerUsername===D.account.username:(s.barista||'')===cb||(!!BRANCH_PATH===false&&!!D.account?.nativeName&&s.barista===D.account.nativeName)):D.S.snaps;
+  const shown=filterHistory(eligible,historyFilter);
+  const cell=(key,value)=>'<td role="cell" data-label="'+esc(T('hs.'+key))+'">'+esc(value)+'</td>';
+  const rows=shown.map(s=>'<tr role="row">'+
+    cell('time',historyDay(s.createdAt)?historyDateLabel.format(new Date(s.createdAt)):'-')+
+    cell('cust',s.customer||'-')+cell('bean',s.bean.name)+cell('dripper',D.dName(s.dripper))+cell('barista',s.barista||'-')+'<td role="cell"><div class="acts"><button class="chip" data-act="open" data-id="'+s.id+'">'+T('hs.view')+'</button><button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button><button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
     (D.caps.isOwner?'<button class="chip" data-act="del" data-id="'+s.id+'">'+T('hs.del')+'</button>':'')+'</div></td></tr>').join('');
-  return '<div class="hs-head"><h2>'+T('hs.h')+' ('+shown.length+')</h2>'+scopeBtns('hs')+'</div>'+cmpHtml()+(rows?'<div class="scroll"><table class="hist"><thead><tr><th class="lbl">'+T('hs.time')+'</th><th class="lbl">'+T('hs.cust')+'</th><th class="lbl">'+T('hs.bean')+'</th><th class="lbl">'+T('hs.dripper')+'</th><th class="lbl">'+T('hs.barista')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="cap">'+T('hs.empty')+'</p>');
+  return '<div class="hs-head"><h2>'+T('hs.h')+' ('+shown.length+')</h2>'+scopeBtns('hs')+'</div>'+historyFiltersHtml(eligible)+cmpHtml()+
+    (historyFilter.mode==='range'&&historyFilter.start&&historyFilter.end&&historyFilter.start>historyFilter.end?'<p class="err hs-empty" role="alert">The end date must be on or after the start date.</p>':
+      rows?'<div class="scroll"><table class="hist hs-table" role="table"><thead><tr><th class="lbl">'+T('hs.time')+'</th><th class="lbl">'+T('hs.cust')+'</th><th class="lbl">'+T('hs.bean')+'</th><th class="lbl">'+T('hs.dripper')+'</th><th class="lbl">'+T('hs.barista')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="cap hs-empty">'+(eligible.length?'No recipes match these filters.':T('hs.empty'))+'</p>');
 };
 
 /* ---------- Admin ---------- */
@@ -4017,6 +4085,12 @@ const setPath=(k,val)=>{
   o[parts[0]]=val;
 };
 const keepFocus=(id,fn)=>{const n0=$('#'+id),p=n0?n0.selectionStart:0;fn();const n=$('#'+id);if(n){n.focus();try{n.setSelectionRange(p,p);}catch(e){}}};
+app.addEventListener('change',e=>{
+  const key=e.target.dataset.hsFilter;
+  if(!key)return;
+  historyFilter[key]=e.target.value;
+  keepFocus(e.target.id,render);
+});
 app.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset&&(t.dataset.chex||t.dataset.cpick)){onBrandInput(t);return;}
@@ -4213,7 +4287,8 @@ app.addEventListener('click',async e=>{
      if(ok){resultId=snap.id;W=null;render();window.scrollTo(0,0);}
      break;}
    case 'cmp':{const i=cmpSel.indexOf(id);if(i>=0)cmpSel.splice(i,1);else{cmpSel.push(id);if(cmpSel.length>2)cmpSel.shift();}render();break;}
-    case 'cmpclear':cmpSel=[];render();break;
+    case 'hs-clear':Object.assign(historyFilter,{mode:'all',person:'',month:'',day:'',start:'',end:''});render();break;
+   case 'cmpclear':cmpSel=[];render();break;
     case 'open':route.hash=id;break;
    case 'back':route.hash='';render();break;
    case 'qr':resultId=id;render();break;
@@ -4335,7 +4410,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="lipi
 },true);
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="bapick"],[data-act="scope"],[data-act="baadd"],[data-act="badel"]');if(!b)return;e.stopPropagation();const a=b.dataset.act;
   if(a==='bapick'){setBarista(b.dataset.n);render();return;}
-  if(a==='scope'){setScope(b.dataset.k,b.dataset.v);render();return;}
+  if(a==='scope'){setScope(b.dataset.k,b.dataset.v);if(b.dataset.k==='hs')historyFilter.person='';render();return;}
   if(!D.caps.isOwner)return;const list=baristas().slice(),old=D.S.baristas;
   if(a==='baadd'){const i=$('#ba-new'),v=(i&&i.value||'').trim().slice(0,30);if(!v)return;if(list.some(x=>x.toLowerCase()===v.toLowerCase())){toast(D.T('ba.ad.dup'));return;}
     D.S.baristas=list.concat([v]);if(await doSave(D.T('ba.ad.added'),()=>{D.S.baristas=old;}))render();return;}
