@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-6zhxgpdxo7df9QPhieGYCqztuMNvV/66n37tPmbxF2g=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-9ddjphFLBxRS+bECVUOB+hIMLruXXsTB0L8ucNOtFqk=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-USj3f8v0jJxMxkxi06zcT8qXig2NoXCFMmhprIMNKlI=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-qlh7+95t9re6+T/gXcz2aC45tNXC1WcPW0j6G2BCC6Q=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -1306,7 +1306,11 @@ html[data-ci="custom"][data-cvb="light"] body.card .cv-brew{background:var(--ci-
 .pr-manage li:first-child{border-top:0}.pr-manage li>span:first-child{min-width:0}
 .pr-manage li b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-manage li small{color:var(--ci-mute2,#6e6e73)}
 .pr-manage .acts{display:flex;gap:6px;flex:none;margin:0}.pr-manage .btn{height:34px;min-height:0;padding:0 14px;font-size:14px;line-height:1;white-space:nowrap;border-radius:999px;width:auto}
-.pours .bloom-row input[readonly]{background:transparent;border-color:transparent;color:var(--ci-mute2,#6e6e73);pointer-events:none}
+.pours .rng{display:flex;align-items:center;gap:6px}.pours .rng .from{min-width:38px;color:var(--ci-mute2,#6e6e73);font-variant-numeric:tabular-nums}.pours .rng input{flex:1;min-width:0}
+.cv-pr time{white-space:nowrap}
+.cv-pr li,body.card .cv-pr li{grid-template-columns:max-content minmax(0,1fr) auto}
+.pours .rng input,.pours input[data-k^="pw:"],.pours .bloom-row input{padding-left:6px!important;padding-right:6px!important;text-align:center;min-width:64px}
+.pours th[scope=row]{white-space:nowrap;padding-right:8px}
 .ci-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
 .ci-set{display:block;text-align:left;border:1px solid var(--ci-line,#d2d2d7);background:#fff;border-radius:14px;padding:12px;cursor:pointer;font:inherit;color:inherit}
 .ci-set[aria-pressed="true"]{border-color:var(--ci-ink,#1d1d1f);box-shadow:0 0 0 1px var(--ci-ink,#1d1d1f)}
@@ -2962,7 +2966,7 @@ D.TXT=[
   ['dr.orea','Orea'],['dr.origami','Origami'],['dr.v60','Hario V60'],
   ['rc.h','Recipe'],['rc.dose','Coffee dose (g)'],['rc.ratio','Target brew ratio (1 : x)'],['rc.temp','Temperature (°C)'],['rc.tds','Water TDS (ppm)'],
   ['rc.grind','Grind size (µm)'],['rc.time','Total time (m:ss)'],['rc.bw','Bloom water (g)'],['rc.bt','Bloom time (s)'],
-  ['rc.th.step','Step'],['rc.th.start','Start time'],['rc.th.water','Water (g)'],['rc.pour','Pour'],
+  ['rc.th.step','Step'],['rc.th.time','Time'],['rc.th.end','Ends at'],['rc.th.start','Start time'],['rc.th.water','Water (g)'],['rc.pour','Pour'],
   ['rc.add','Add pour'],['rc.fit','Fit water to ratio'],['rc.reset','Reset to standard'],
   ['rc.tw','Total water'],['rc.ar','Actual ratio'],['rc.target','target'],
   ['rc.log.h','Brewing Log'],['rc.log.tds','TDS (%)'],['rc.log.ext','EXT (%)'],['rc.log.yield','Yield OUT (g)'],['rc.log.acidity','Acidity'],['rc.log.sweetness','Sweetness'],['rc.log.body','Body, Bitterness'],
@@ -3382,8 +3386,9 @@ D.recipeHtml=(s,T,dripper)=>{
   }
   if(on('pours')){
     const steps=[];let cum=0;
-    if(+r.bloomWater>0){cum+=+r.bloomWater;steps.push({n:L('cp.bloom')+(r.bloomTime?' · '+r.bloomTime+' s':''),tl:'0:00',w:+r.bloomWater,cum});}
-    (r.pours||[]).forEach((p,i)=>{if(!(+p.w>0))return;cum+=+p.w;steps.push({n:L('cp.pour')+' '+(i+2),tl:p.t||'',w:+p.w,cum});});
+    const se=D.stepEnds(r),rg=x=>x.to?x.from+' → '+x.to:x.from;
+    if(+r.bloomWater>0){cum+=+r.bloomWater;steps.push({n:L('cp.bloom'),tl:rg(se.bloom),w:+r.bloomWater,cum});}
+    (r.pours||[]).forEach((p,i)=>{if(!(+p.w>0))return;cum+=+p.w;steps.push({n:L('cp.pour')+' '+(i+2),tl:rg(se.pours[i]),w:+p.w,cum});});
     if(steps.length)right='<div class="cv-pours"><h3>'+T('cp.pourchart')+'</h3><ol class="cv-pr">'+steps.map(x=>'<li><time>'+esc(x.tl)+'</time><span class="n">'+esc(x.n)+'<span class="pb"><i style="width:'+Math.min(100,Math.round(x.cum/(water||x.cum)*100))+'%"></i></span></span><span class="w">'+D.num(x.w)+' g<small>→ '+D.num(x.cum)+' g</small></span></li>').join('')+'</ol></div>';
   }
   return '<section class="cv-brew"><div class="cv-in"><div class="cv-bh"><h2>'+T('cp.recipe')+'</h2><div class="cv-dn">'+D.ico('dripper')+'<b>'+esc(dripper)+'</b></div></div>'+
@@ -3538,8 +3543,9 @@ D.renderJpegCanvas=async s=>{
     if(on('pours')&&((+r.bloomWater>0)||(r.pours||[]).some(p=>+p.w>0))){
       y+=26;label(T('cp.pourchart'),P,y,'left');y+=52;
       let cum=0;
-      if(+r.bloomWater>0){cum=+r.bloomWater;row(T('cp.bloom'),D.num(r.bloomWater)+' g'+(r.bloomTime?' · '+r.bloomTime+' s':''));}
-      (r.pours||[]).forEach((p,i)=>{if(!(+p.w>0))return;cum+=(+p.w||0);row(T('cp.pour')+' '+(i+2)+(p.t?' · '+p.t:''),D.num(p.w)+' g → '+D.num(cum)+' g');});
+      const se=D.stepEnds(r),rg=x=>x.to?x.from+' → '+x.to:x.from;
+      if(+r.bloomWater>0){cum=+r.bloomWater;row(T('cp.bloom')+' · '+rg(se.bloom),D.num(r.bloomWater)+' g');}
+      (r.pours||[]).forEach((p,i)=>{if(!(+p.w>0))return;cum+=(+p.w||0);row(T('cp.pour')+' '+(i+2)+' · '+rg(se.pours[i]),D.num(p.w)+' g → '+D.num(cum)+' g');});
     }
     if(on('brew')){const bl=s.brew||{};if(bl.tds||bl.yield||bl.ext){y+=26;label(T('cp.brewres'),P,y,'left');y+=52;}row(T('cp.res.tds'),bl.tds?bl.tds+' %':'');row(T('cp.res.yield'),bl.yield?bl.yield+' g':'');row(T('cp.res.ext'),bl.ext?bl.ext+' %':'');}
     head(T('cp.flavor'));if(wimg){const ws=Math.min(IW,680),wx=P+(IW-ws)/2;if(!dry)c.drawImage(wimg,wx,y,ws,ws);y+=ws+54;}else y+=26;
@@ -3889,8 +3895,11 @@ const presetWork=p=>{const dr=(p&&p.dripper)||'v60';return {presetEdit:true,edit
 const viewRecipe=()=>{if(W&&W.recipe)syncBloom(W.recipe);
   if(!W)return '<p>'+T('rc.pick')+'</p><button class="btn" data-act="tab" data-t="beans">'+T('rc.pickbtn')+'</button>';
   const b=bean(W.beanId)||W.beanSnap,r=W.recipe,std=STD[W.dripper];
-  const bloomRow='<tr class="bloom-row"><th class="lbl" scope="row">'+T('cp.bloom')+'</th><td><input value="0:00" readonly tabindex="-1" aria-label="'+T('rc.th.start')+', '+T('cp.bloom')+'"></td><td><input data-k="recipe.bloomWater" type="number" step="any" inputmode="decimal" value="'+esc(r.bloomWater)+'" aria-label="'+T('rc.th.water')+', '+T('cp.bloom')+'"></td><td></td></tr>';
-  const pours=bloomRow+r.pours.map((p,i)=>'<tr><th class="lbl" scope="row">'+T('rc.pour')+' '+(i+2)+'</th><td><input data-k="pt:'+i+'" value="'+esc(p.t)+'" aria-label="'+T('rc.th.start')+', '+T('rc.pour')+' '+(i+2)+'"></td><td><input data-k="pw:'+i+'" type="number" step="any" inputmode="decimal" value="'+esc(p.w)+'" aria-label="'+T('rc.th.water')+', '+T('rc.pour')+' '+(i+2)+'"></td><td><button class="xs" data-act="delpour" data-i="'+i+'" aria-label="'+T('ad.delete')+'">×</button></td></tr>').join('');
+  const endIn=(i,lbl)=>{const k=r.pours[i]?'pt:'+i:'recipe.time',v=r.pours[i]?r.pours[i].t:r.time;
+    return '<input data-k="'+k+'" value="'+esc(v||'')+'" inputmode="numeric" placeholder="m:ss" aria-label="'+T('rc.th.end')+', '+lbl+'">';};
+  const rngCell=(from,i,lbl)=>'<td><span class="rng"><span class="from" data-from="'+i+'">'+esc(from||'')+'</span><span aria-hidden="true">→</span>'+endIn(i,lbl)+'</span></td>';
+  const bloomRow='<tr class="bloom-row"><th class="lbl" scope="row">'+T('cp.bloom')+'</th>'+rngCell('0:00',0,T('cp.bloom'))+'<td><input data-k="recipe.bloomWater" type="number" step="any" inputmode="decimal" value="'+esc(r.bloomWater)+'" aria-label="'+T('rc.th.water')+', '+T('cp.bloom')+'"></td><td></td></tr>';
+  const pours=bloomRow+r.pours.map((p,i)=>'<tr><th class="lbl" scope="row">'+T('rc.pour')+' '+(i+2)+'</th>'+rngCell(p.t,i+1,T('rc.pour')+' '+(i+2))+'<td><input data-k="pw:'+i+'" type="number" step="any" inputmode="decimal" value="'+esc(p.w)+'" aria-label="'+T('rc.th.water')+', '+T('rc.pour')+' '+(i+2)+'"></td><td><button class="xs" data-act="delpour" data-i="'+i+'" aria-label="'+T('ad.delete')+'">×</button></td></tr>').join('');
   const grind=(()=>{const o=[];for(let m=300;m<=1200;m+=50)o.push(String(m));let v=String(r.grind==null?'':r.grind);if(v&&!o.includes(v))o.unshift(v);return '<div class="f"><label class="lbl" for="grind">'+T('rc.grind')+'</label><select id="grind" data-k="recipe.grind">'+o.map(x=>'<option value="'+esc(x)+'"'+(x===v?' selected':'')+'>'+esc(D.grind(x))+'</option>').join('')+'</select></div>';})();
   const L=k=>T('rc.log.'+k);
   const rng=(a,b,st)=>{let o='';for(let x=a;x<=b+1e-9;x+=st)o+='<option value="'+(+x.toFixed(2))+'">';return o;};
@@ -3904,7 +3913,7 @@ const viewRecipe=()=>{if(W&&W.recipe)syncBloom(W.recipe);
     field(T('rc.temp'),'recipe.temp',r.temp,'number')+field(T('rc.tds'),'recipe.waterTds',r.waterTds,'number')+
     grind+field(T('rc.time'),'recipe.time',r.time)+
 '</div>'+
-    '<div class="scroll" style="margin-top:12px"><table class="pours"><thead><tr><th class="lbl">'+T('rc.th.step')+'</th><th class="lbl">'+T('rc.th.start')+'</th><th class="lbl">'+T('rc.th.water')+'</th><th></th></tr></thead><tbody>'+pours+'</tbody></table></div>'+
+    '<div class="scroll" style="margin-top:12px"><table class="pours"><thead><tr><th class="lbl">'+T('rc.th.step')+'</th><th class="lbl">'+T('rc.th.time')+'</th><th class="lbl">'+T('rc.th.water')+'</th><th></th></tr></thead><tbody>'+pours+'</tbody></table></div>'+
     '<div class="acts" style="margin-top:10px"><button class="btn ghost" data-act="addpour">'+T('rc.add')+'</button><button class="btn ghost" data-act="fit">'+T('rc.fit')+'</button><button class="btn ghost" data-act="reset">'+T('rc.reset')+'</button></div>'+
     '<div class="dots" style="margin-top:12px"><span class="lbl">'+T('rc.tw')+'</span><i></i><b id="tw"></b></div><div class="dots"><span class="lbl">'+T('rc.ar')+'</span><i></i><b id="ar"></b></div></section>';
   if(W.presetEdit)return presetEditorHtml(drSec,rcSec);
@@ -4064,6 +4073,11 @@ const viewCustomer=id=>{
 /* ---------- render + events ---------- */
 /* Pours follow the target ratio: adding or removing a pour splits the water left after the bloom evenly,
    and changing dose or ratio rescales bloom and pours in their current proportions. */
+/* Pour steps as time ranges: Blooming 0:00 → first pour start, each pour → next pour start, the last → Total time. */
+D.mss=sec=>isFinite(sec)&&sec>=0?Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0'):'';
+D.stepEnds=r=>{const ps=r.pours||[],tt=tSec(r.time),bt=+r.bloomTime;
+  const bloomEnd=ps[0]&&ps[0].t?ps[0].t:(isFinite(bt)&&bt>0?D.mss(bt):(r.time||''));
+  return {bloom:{from:'0:00',to:bloomEnd},pours:ps.map((p,i)=>({from:p.t||'',to:ps[i+1]&&ps[i+1].t?ps[i+1].t:(isFinite(tt)?r.time:'')}))};};
 /* Blooming lasts until the next pour starts: keep bloomTime in step with the first pour's start time. */
 const syncBloom=r=>{const s0=r&&r.pours&&r.pours[0]?tSec(r.pours[0].t):NaN;if(isFinite(s0)&&s0>0)r.bloomTime=s0;};
 const tSec=t=>{const m=String(t||'').trim().match(/^(\d+):(\d{1,2})$/);return m?+m[1]*60+ +m[2]:(/^\d+$/.test(String(t||'').trim())?+t:NaN);};
@@ -4118,7 +4132,7 @@ const render=()=>{
   const jq=$('#join-qr');if(jq&&window.qrcode)D.qr(D.joinLink(),jq,480);
 };
 const setPath=(k,val)=>{
-  if(k.startsWith('pt:')||k.startsWith('pw:')){const i=+k.slice(3);if(k[1]==='t'){W.recipe.pours[i].t=val;syncBloom(W.recipe);}else W.recipe.pours[i].w=val===''?'':+val;return;}
+  if(k.startsWith('pt:')||k.startsWith('pw:')){const i=+k.slice(3);if(k[1]==='t'){W.recipe.pours[i].t=val;syncBloom(W.recipe);const f=app.querySelector('[data-from="'+(i+1)+'"]');if(f)f.textContent=val;}else W.recipe.pours[i].w=val===''?'':+val;return;}
   const parts=k.split('.');let o=W;while(parts.length>1)o=o[parts.shift()];
   o[parts[0]]=val;
 };
@@ -4132,6 +4146,7 @@ app.addEventListener('change',e=>{
 app.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset&&(t.dataset.chex||t.dataset.cpick)){onBrandInput(t);return;}
+  if(t.dataset&&t.dataset.k==='recipe.time')app.querySelectorAll('[data-k="recipe.time"]').forEach(x=>{if(x!==t)x.value=t.value;});
   if(t.id==='aq'){aq=t.value;keepFocus('aq',render);return;}
   if(t.id==='q'){filt.q=t.value;keepFocus('q',render);return;}
   if(t.id==='tq'){tq=t.value;keepFocus('tq',render);return;}
