@@ -1,5 +1,7 @@
 const COOKIE = '__Host-drip-user';
-const SESSION_SECONDS = 8 * 60 * 60;
+// Staff stay signed in on their device (400 days is the longest browsers keep a cookie).
+// Reset password, disable or delete in Admin > Users signs that person out everywhere.
+const SESSION_SECONDS = 400 * 24 * 60 * 60;
 const INVITE_MS = 48 * 60 * 60 * 1000;
 const BRANCHES = ['native', 'fundamental'];
 const POSITIONS = ['Trainee','Service','Barista','Senior Barista','Captain','Supervisor','Manager','Bar Manager','Outlet Manager','F&B Manager','Assistant Manager','Assistant Beverage Manager','Bar Beverage Manager','Cluster Beverage Manager','Cluster F&B Team Manager','Director of F&B'];
