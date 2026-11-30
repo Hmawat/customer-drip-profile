@@ -501,6 +501,13 @@ const F = {
     if (account && a.p_rows.some(authSetting)) fail('not_allowed', 403);
     const barista=account?.role==='barista' ? {...account.user} : null;
     if(barista&&shop!==NATIVE)barista.nativeName='';
+    // Only the admin may change other people's presets; a branch manager's preset changes are merged like a barista's.
+    if (account && !barista && !account.user?.admin && a.p_rows.some(row => row.k === 'setting' && row.i === 'presets')) {
+      const presetRow = a.p_rows.filter(row => row.k === 'setting' && row.i === 'presets').pop();
+      a.p_rows = a.p_rows.filter(row => !(row.k === 'setting' && row.i === 'presets'));
+      await upsert(env, shop, [{ k: 'setting', i: 'presets', d: await mergeBaristaPresets(env, shop, presetRow, account.user), x: false }], false, null);
+      if (!a.p_rows.length) return iso(Date.now());
+    }
     if (barista) {
       // Baristas may change the shared preset list, but only their own entries: the server merges them into the stored list.
       const isPresets = row => row.k === 'setting' && row.i === 'presets';
