@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-KsKkadntFmrkUcy0ReUHv7gNbtl1VBjX9QsjKJqiCgE=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-6yZ31DLz1T00tpNwd8NOYwsCylui/tkz5HpbZ6Awr7I=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-6zhxgpdxo7df9QPhieGYCqztuMNvV/66n37tPmbxF2g=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-iRi5f3qIg8mlq9mameZKNT7oYXvAc4dHXHUpqmLhtMw=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -1451,6 +1451,20 @@ body[data-account-role="viewer"] :is([data-act="prdelq"],[data-act="prnew"],[dat
   .li-pad{grid-template-columns:repeat(3,minmax(0,76px));gap:12px}
   .li-pad .li-k{max-width:100%}
 }
+
+/* Coffee details stay symmetric whatever fields are filled: an odd last item spans the row (2 columns);
+   in 3-column layouts a single leftover spans the row and two leftovers share it half and half. */
+.cv-spec div:last-child:nth-child(odd),.sc-spec div:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:620px) and (max-width:979px){
+  .cv-spec{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cv-spec div,.cv-spec div:last-child:nth-child(odd){grid-column:span 2}
+  .cv-spec div:last-child:nth-child(3n+1){grid-column:1/-1}
+  .cv-spec div:nth-last-child(2):nth-child(3n+1),.cv-spec div:last-child:nth-child(3n+2){grid-column:span 3}
+}
+body.card .cv-spec{grid-template-columns:repeat(6,minmax(0,1fr))}
+body.card .cv-spec div,body.card .cv-spec div:last-child:nth-child(odd){grid-column:span 2}
+body.card .cv-spec div:last-child:nth-child(3n+1){grid-column:1/-1}
+body.card .cv-spec div:nth-last-child(2):nth-child(3n+1),body.card .cv-spec div:last-child:nth-child(3n+2){grid-column:span 3}
 </style>
 </head><body>
 <div class="wrap" id="app"><p class="cap">Loading…</p></div>
@@ -3418,7 +3432,8 @@ D.profileHtml=s=>{
   const rv=D.reviewUrl();
   const b=s.bean,T=D.tt,dripper=D.dName(s.dripper),by=D.person(s.barista);
   const src=D.coffeeImg(s)||D.heroSrc(s);
-  const spec=[['farm',b.farm],['farmer',b.farmer],['process',b.process],['variety',b.variety],['altitude',b.altitude],['harvest',b.harvest],['roast',b.roast]]
+  /* Harvest year is for staff only: it is never shown to customers (QR page, saved image, presentation). */
+  const spec=[['farm',b.farm],['farmer',b.farmer],['process',b.process],['variety',b.variety],['altitude',b.altitude],['roast',b.roast]]
     .filter(a=>a[1]!==''&&a[1]!=null).map(a=>'<div><dt>'+esc(T('cp.l.'+a[0]))+'</dt><dd>'+esc(a[1])+'</dd></div>').join('');
   const org=[b.country,b.region].filter(Boolean).join(' · ');
   const meta=[by?esc(D.T('cp.by'))+' <b>'+esc(by)+'</b>':'',s.customer?esc(D.T('cp.brewed'))+' <b>'+esc(s.customer)+'</b>':'',esc(D.fmtDate(s.createdAt))].filter(Boolean).join('<i aria-hidden="true">·</i>');
@@ -3494,7 +3509,7 @@ D.renderJpegCanvas=async s=>{
     txt([D.person(s.barista)?T('cp.by')+' '+D.person(s.barista):'',s.customer?T('cp.brewed')+' '+s.customer:''].filter(Boolean).join('  ·  '),P,y,bold,INK);y+=10;
     head(T('cp.coffee'));
     if(limg){const lh=Math.round(IW*0.62);if(!dry)cover(c,limg,P,y-10,IW,lh);y+=lh+36;}
-    [['farm',b.farm],['farmer',b.farmer],['process',b.process],['variety',b.variety],['altitude',b.altitude],['harvest',b.harvest],['roast',b.roast]].forEach(a=>row(T('cp.l.'+a[0]),a[1]));
+    [['farm',b.farm],['farmer',b.farmer],['process',b.process],['variety',b.variety],['altitude',b.altitude],['roast',b.roast]].forEach(a=>row(T('cp.l.'+a[0]),a[1]));
     if(b.note){y+=8;y=wrap(b.note,P,y,IW,36,body,MUTE);}
     head(T('cp.recipe'));
     const on=k=>D.showOn(s,k);
@@ -4475,7 +4490,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="stoc
 /* ---------- Coffee showcase: full-screen profiles the customer swipes through before choosing ---------- */
 const chooseBean=id=>{const b=bean(id);if(!b)return;W=newWork(b);const p=presets().find(x=>x.id===activePreset);if(p)applyPreset(W,p);tab='recipe';resultId=null;render();window.scrollTo(0,0);};
 const showPage=b=>{const ph=photosOf(b.id),hero=beanImg(b),notes=uniqNotes(b.flavors);
-  const spec=[['variety',b.variety],['process',b.process],['altitude',b.altitude],['harvest',b.harvest],['roast',b.roast],['region',b.region]].filter(x=>x[1]).map(x=>'<div><dt>'+T('cp.l.'+x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
+  const spec=[['variety',b.variety],['process',b.process],['altitude',b.altitude],['roast',b.roast],['region',b.region]].filter(x=>x[1]).map(x=>'<div><dt>'+T('cp.l.'+x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
   const gal=ph.farm.concat(ph.origin).filter(u=>u&&u!==hero).slice(0,4);
   return '<article class="sc-page" data-id="'+esc(b.id)+'" aria-roledescription="slide" aria-label="'+esc(b.name)+'"><div class="sc-scroll">'+
    '<figure class="sc-hero'+(b.oos?' oos':'')+'"><img src="'+esc(hero)+'" alt="">'+(b.process?'<figcaption>'+esc(b.process)+'</figcaption>':'')+(b.oos?'<span class="oos-tag">'+T('st.out')+'</span>':'')+'</figure>'+
