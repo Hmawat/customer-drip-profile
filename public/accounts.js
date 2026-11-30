@@ -13,7 +13,7 @@
     invalid_roster:'Select an existing Native staff name and give this account Native access.',
     invalid_position:'Choose a position from the list.',
     invalid_user:'Enter a display name and a username of 3–32 letters, numbers, dots, dashes or underscores.',
-    username_taken:'That username already exists. Select it from the list to edit it.',
+    username_taken:'That username already exists.',
     user_archived:'That username belongs to a deleted account. Restore it first.',
     user_not_found:'This staff account could not be found.',
     choose_role:'Choose at least one branch permission or disable the account.',
@@ -236,7 +236,16 @@
       onSubmit('edit-user',async data=>{
         $('account-error').textContent='';
         const values=Object.fromEntries(data);
-        if(!selected&&model.users.some(user=>user.username===usernameOf(values.username)))throw new Error('username_taken');
+        const existing=!selected&&model.users.find(user=>user.username===usernameOf(values.username));
+        if(existing){
+          /* The account may belong to another branch and be hidden in this branch's list: open it so access can be added. */
+          const hidden=filter&&!(existing.roles[filter]||(filter==='native'&&existing.nativeName));
+          select(existing,'','edit');
+          if(hidden)setBranchAccess(filter,true);
+          $('account-invite').textContent=hidden?'This username already has an account at another branch. It is open here: '+branches[filter]+' access is ticked, choose the role and save.':
+            'This username already exists. It is open here so you can edit it.';
+          return;
+        }
         if(!selected&&archived.some(user=>user.username===usernameOf(values.username)))throw new Error('user_archived');
         const branchRoles=Object.fromEntries(Object.keys(branches).filter(key=>data.has('access-'+key)).map(key=>[key,values[key]]));
         const result=await request('save-user',{username:values.username,name:values.name,position:values.position,nativeName:values.nativeName,
