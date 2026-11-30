@@ -2,7 +2,9 @@
   'use strict';
   const number = slot => String(slot).padStart(2, '0');
   const list = D => D.rpc('drip_list_plates', {p_code: D.sync.code});
-  const branchName = () => window.DripRoute.pathname.startsWith('/fundamental') ? 'Fundamental' : 'Native Onsen Hotel';
+  const isFundamental = () => window.DripRoute.pathname.startsWith('/fundamental');
+  const branchName = () => isFundamental() ? 'Fundamental' : 'Native Onsen Hotel';
+  const plateSubtitle = () => isFundamental() ? '' : branchName();
   const fileBranch = () => branchName().replaceAll(' ', '-');
   const font = '-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Noto Sans Thai","Helvetica Neue",Arial,sans-serif';
   const pxPerMm = 10;
@@ -37,7 +39,7 @@
     await loadDecoder();
     if (!window.qrcode) throw new Error('generator');
     const qr = document.createElement('canvas');
-    D.qr(url, qr, px, number(slot));
+    D.qr(url, qr, px, isFundamental() ? branchName() : number(slot));
     if (!qr.width || readQr(qr) !== url) throw new Error('mismatch');
     return qr;
   }
@@ -58,8 +60,10 @@
     ctx.textBaseline = 'middle';
     ctx.font = '700 42px ' + font;
     ctx.fillText(label, cx, labelY);
-    ctx.font = '500 32px ' + font;
-    ctx.fillText(branch, cx, branchY);
+    if (branch) {
+      ctx.font = '500 32px ' + font;
+      ctx.fillText(branch, cx, branchY);
+    }
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(qr, Math.round(cx - qr.width / 2), Math.round(qrY));
   }
@@ -81,7 +85,7 @@
     const top = 34 * pxPerMm;
     const colW = (canvas.width - margin * 2) / 2;
     const rowH = (canvas.height - top - margin) / 5;
-    const branch = branchName();
+    const branch = plateSubtitle();
     for (let index = 0; index < plates.length; index++) {
       const plate = plates[index];
       const url = plateUrl(plate);
@@ -104,6 +108,7 @@
 
   async function singleCanvas(D, plate, qrPx) {
     const url = plateUrl(plate);
+    const branch = plateSubtitle();
     const qr = await codedQr(D, url, qrPx, plate.slot);
     const canvas = document.createElement('canvas');
     canvas.width = qrPx === 80 * pxPerMm ? 210 * pxPerMm : Math.max(qr.width + 160, 1400);
@@ -117,17 +122,19 @@
     let qrX;
     let qrY;
     if (qrPx === 80 * pxPerMm) {
-      const title = branchName() + ' / PLATE ' + number(plate.slot) + ' | Print at actual size';
+      const title = (branch ? branch + ' / ' : '') + 'PLATE ' + number(plate.slot) + ' | Print at actual size';
       fit(ctx, title, '600', 48, canvas.width - 24 * pxPerMm, 28);
       ctx.fillText(title, canvas.width / 2, 22 * pxPerMm);
       qrY = Math.round((canvas.height - qr.height) / 2 + 20);
       qrX = Math.round(canvas.width / 2 - qr.width / 2);
-      drawPlate(ctx, qr, 'PLATE ' + number(plate.slot), branchName(), canvas.width / 2, qrY - 150, qrY - 90, qrY);
+      drawPlate(ctx, qr, 'PLATE ' + number(plate.slot), branch, canvas.width / 2, qrY - 150, qrY - 90, qrY);
     } else {
       ctx.font = '700 84px ' + font;
       ctx.fillText('PLATE ' + number(plate.slot), canvas.width / 2, 110);
-      ctx.font = '500 56px ' + font;
-      ctx.fillText(branchName(), canvas.width / 2, 200);
+      if (branch) {
+        ctx.font = '500 56px ' + font;
+        ctx.fillText(branch, canvas.width / 2, 200);
+      }
       qrX = Math.round((canvas.width - qr.width) / 2);
       qrY = 280;
       ctx.imageSmoothingEnabled = false;
@@ -240,8 +247,11 @@
     ctx.textAlign = 'center';
     ctx.font = 'bold 28px sans-serif';
     ctx.fillText('Plate ' + number(plate.slot), 260, 45);
-    ctx.font = '20px sans-serif';
-    ctx.fillText(branchName(), 260, 75);
+    const branch = plateSubtitle();
+    if (branch) {
+      ctx.font = '20px sans-serif';
+      ctx.fillText(branch, 260, 75);
+    }
     ctx.drawImage(qr, (card.width - qr.width) / 2, 95);
     const link = document.createElement('a');
     link.href = card.toDataURL('image/png');
