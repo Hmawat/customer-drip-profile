@@ -33,11 +33,11 @@
     return window.jsQR(frame.data, frame.width, frame.height)?.data || '';
   }
 
-  async function codedQr(D, url, px) {
+  async function codedQr(D, url, px, slot) {
     await loadDecoder();
     if (!window.qrcode) throw new Error('generator');
     const qr = document.createElement('canvas');
-    D.qr(url, qr, px, D.T('qr.brand'));
+    D.qr(url, qr, px, number(slot));
     if (!qr.width || readQr(qr) !== url) throw new Error('mismatch');
     return qr;
   }
@@ -85,7 +85,7 @@
     for (let index = 0; index < plates.length; index++) {
       const plate = plates[index];
       const url = plateUrl(plate);
-      const qr = await codedQr(D, url, 36 * pxPerMm);
+      const qr = await codedQr(D, url, 36 * pxPerMm, plate.slot);
       const col = index % 2;
       const row = Math.floor(index / 2);
       const cx = margin + colW * col + colW / 2;
@@ -104,7 +104,7 @@
 
   async function singleCanvas(D, plate, qrPx) {
     const url = plateUrl(plate);
-    const qr = await codedQr(D, url, qrPx);
+    const qr = await codedQr(D, url, qrPx, plate.slot);
     const canvas = document.createElement('canvas');
     canvas.width = qrPx === 80 * pxPerMm ? 210 * pxPerMm : Math.max(qr.width + 160, 1400);
     canvas.height = qrPx === 80 * pxPerMm ? 297 * pxPerMm : qr.height + 360;
@@ -227,9 +227,9 @@
     return 'Downloaded ' + label + '.';
   }
 
-  function download(D, plate) {
-    const qr = document.createElement('canvas');
-    D.qr(location.origin + plate.path, qr, 420);
+  async function download(D, plate) {
+    const url = location.origin + plate.path;
+    const qr = await codedQr(D, url, 420, plate.slot);
     const card = document.createElement('canvas');
     card.width = 520;
     card.height = 540;
@@ -281,9 +281,11 @@
         button.type = 'button';
         button.className = 'btn ghost';
         button.textContent = 'Download Plate ' + number(plate.slot);
-        button.onclick = () => {
-          if (window.qrcode) download(D, plate);
-          else status.textContent = 'The QR generator did not load. Refresh and try again.';
+        button.onclick = async () => {
+          button.disabled = true;
+          try { await download(D, plate); }
+          catch (error) { status.textContent = failText(error); }
+          finally { button.disabled = false; }
         };
         buttons.append(button);
       };
