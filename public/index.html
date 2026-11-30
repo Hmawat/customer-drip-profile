@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-rw/hVg+BREHGMPdH7ML4DafWk5F12lAe/ViklcfZWfI=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-edMnvoVa9qQ3WxamuqmcuPdwmwOXDViSf928fcToTmU=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer Drip Profile</title>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-WiJIi4Bc3wORXjxrP/RZRLyApvbSVhePoK2rmpmThgY=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-edMnvoVa9qQ3WxamuqmcuPdwmwOXDViSf928fcToTmU=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
 const BRANCH_PATH=/^\/fundamental(?:\/?$|\/customer\/)/.test(route.pathname)?'/fundamental/':'';
@@ -101,7 +102,7 @@ h2{letter-spacing:.14em;color:var(--accent)}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .set input[type=color]{padding:2px;height:40px;cursor:pointer}
 /* ===== v4: colours and states. Every selected / hover / disabled state sets its own text colour so nothing can vanish. ===== */
-:root{color-scheme:light;--sage:#4a6f52;--beige:#efe7d8;--on-ink:#fbfbf9;--on-sage:#ffffff;--on-accent:#ffffff}
+:root{color-scheme:only light;--sage:#4a6f52;--beige:#efe7d8;--on-ink:#fbfbf9;--on-sage:#ffffff;--on-accent:#ffffff}
 body{color:var(--ink)}
 input,select,textarea,button{color:var(--ink)}
 ::placeholder{color:var(--mute);opacity:1}
@@ -1288,7 +1289,7 @@ html[data-ci="custom"] .cv-brew h2 span,html[data-ci="custom"] .cv-t .ico,html[d
 html[data-ci="custom"] .cv-dn{background:var(--ci-dark2)}
 html[data-ci="custom"] .cv-t,html[data-ci="custom"] .cv-res .cv-t,html[data-ci="custom"] .cv-pours{--paper:var(--ci-dark2);background:var(--ci-dark2)}
 html[data-ci="custom"] .cv-pr li{border-top-color:var(--ci-dark2)}html[data-ci="custom"] .cv-pr .pb{background:var(--ci-dark2)}
-html[data-ci="custom"] .cv-pr time{color:var(--ci-accent2)}html[data-ci="custom"] .cv-pr .pb i{background:var(--ci-accent)}
+html[data-ci="custom"] .cv-pr time{color:var(--ci-accent2)}html[data-ci="custom"] .cv-pr .pb i{background:var(--ci-accent2)}
 html[data-ci="custom"] body.card .cv-brew{background:var(--ci-ink)}
 html[data-ci="custom"][data-cvb="light"] .cv-brew{--paper:var(--ci-fill);background:var(--ci-fill);color:var(--ci-ink)}
 html[data-ci="custom"][data-cvb="light"] .cv-bh h2,html[data-ci="custom"][data-cvb="light"] .cv-res h3,html[data-ci="custom"][data-cvb="light"] .cv-pours h3,html[data-ci="custom"][data-cvb="light"] .cv-t b,html[data-ci="custom"][data-cvb="light"] .cv-pr .n,html[data-ci="custom"][data-cvb="light"] .cv-pr .w{color:var(--ci-ink)}
@@ -3163,7 +3164,14 @@ D.ciPalettes={
   'native-mica':{bg:'#f3f0e8',ink:'#2d2828',accent:'#a09178',accentH:'#8f8068',fill:'#e6e1d2',line:'#d9d2c2',mute:'#8c8478',mute2:'#6b645b',dark2:'#4a4440',link:'#7d6d52',kick:'#8a7a5f',accent2:'#a09178',tint:'#efeadf'}
 };
 D.ciPalette=id=>Object.assign({},D.ciPalettes[id]||D.ciPalettes.apple);
-D.colorsOf=theme=>{const t=theme||{},id=t.ci==='native-slate'||t.ci==='native-mica'?t.ci:'apple',base=D.ciPalette(id),c=t.colors;if(c&&typeof c==='object')D.CI_KEYS.forEach(k=>{const h=D.normHex(c[k]);if(h)base[k]=h;});return base;};
+D.colorsOf=theme=>{const t=theme||{},id=t.ci==='native-slate'||t.ci==='native-mica'?t.ci:'apple',base=D.ciPalette(id),c=t.colors;if(c&&typeof c==='object')D.CI_KEYS.forEach(k=>{const h=D.normHex(c[k]);if(h)base[k]=h;});
+  /* Custom colours: any slot the admin left at the original blue palette is worked out from their own main colours,
+     so no blue, orange or near-black from the old theme shows up (screen and saved image). */
+  if(t.ci==='custom'){const A=D.ciPalettes.apple,ink=base.ink,bg=base.bg,ac=base.accent,mix=D.mixHex,der={
+    accentH:D.shadeHex(ac,-.12),fill:mix(bg,ink,.06),line:mix(bg,ink,.15),mute:mix(ink,bg,.5),mute2:mix(ink,bg,.35),
+    dark2:mix(ink,'#ffffff',.12),link:ink,kick:ac,accent2:mix(ac,'#ffffff',.45),tint:mix(bg,ac,.12)};
+    Object.keys(der).forEach(k=>{if(base[k]===A[k]&&der[k])base[k]=der[k];});}
+  return base;};
 D.ciMatch=cols=>{for(const id of ['apple','native-slate','native-mica']){const p=D.ciPalettes[id];if(D.CI_KEYS.every(k=>p[k]===cols[k]))return id;}return 'custom';};
 D.shadeHex=(hex,amt)=>{const m=/^#([0-9a-f]{6})$/.exec(hex||'');if(!m)return hex||'';const n=parseInt(m[1],16),f=c=>{const v=amt<0?c*(1+amt):c+(255-c)*amt;return Math.max(0,Math.min(255,Math.round(v)));};return '#'+[f(n>>16&255),f(n>>8&255),f(n&255)].map(x=>x.toString(16).padStart(2,'0')).join('');};
 D.mixHex=(a,b,t)=>{const pa=/^#([0-9a-f]{6})$/.exec(a||''),pb=/^#([0-9a-f]{6})$/.exec(b||'');if(!pa||!pb)return a||'';const na=parseInt(pa[1],16),nb=parseInt(pb[1],16),ch=(x,y)=>Math.round(x*(1-t)+y*t);return '#'+[ch(na>>16&255,nb>>16&255),ch(na>>8&255,nb>>8&255),ch(na&255,nb&255)].map(x=>x.toString(16).padStart(2,'0')).join('');};
@@ -3607,7 +3615,10 @@ D.captureProfile=s=>new Promise((res,rej)=>{
   f.src=base+'?cap=1&card=1'+hash;document.body.appendChild(f);
   const t0=Date.now();let over=false;const end=(v,e)=>{if(over)return;over=true;f.remove();e?rej(e):res(v);};
   const poll=async()=>{if(over)return;let w=null;try{w=f.contentWindow;}catch(e){}
-    if(w&&w.DPcap){try{const u=await w.DPcap();const blob=await (await fetch(u)).blob();end({url:u,blob});}catch(e){end(null,e);}return;}
+    if(w&&w.DPcap){try{
+      /* The capture page may not know the shop's theme (staff accounts keep no local copy): give it the colours on screen. */
+      try{const src=document.documentElement,dst=w.document.documentElement;['data-ci','data-cvb'].forEach(a=>{const v=src.getAttribute(a);if(v)dst.setAttribute(a,v);else dst.removeAttribute(a);});dst.setAttribute('style',src.getAttribute('style')||'');}catch(x){}
+      const u=await w.DPcap();const blob=await (await fetch(u)).blob();end({url:u,blob});}catch(e){end(null,e);}return;}
     if(Date.now()-t0>25000)return end(null,new Error('timeout'));setTimeout(poll,150);};
   poll();
 });
