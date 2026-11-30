@@ -35,11 +35,11 @@
     return window.jsQR(frame.data, frame.width, frame.height)?.data || '';
   }
 
-  async function codedQr(D, url, px, slot) {
+  async function codedQr(D, url, px, label = isFundamental() ? branchName() : D.T('qr.brand')) {
     await loadDecoder();
     if (!window.qrcode) throw new Error('generator');
     const qr = document.createElement('canvas');
-    D.qr(url, qr, px, isFundamental() ? branchName() : number(slot));
+    D.qr(url, qr, px, label);
     if (!qr.width || readQr(qr) !== url) throw new Error('mismatch');
     return qr;
   }
@@ -89,7 +89,7 @@
     for (let index = 0; index < plates.length; index++) {
       const plate = plates[index];
       const url = plateUrl(plate);
-      const qr = await codedQr(D, url, 36 * pxPerMm, plate.slot);
+      const qr = await codedQr(D, url, 36 * pxPerMm);
       const col = index % 2;
       const row = Math.floor(index / 2);
       const cx = margin + colW * col + colW / 2;
@@ -109,7 +109,7 @@
   async function singleCanvas(D, plate, qrPx) {
     const url = plateUrl(plate);
     const branch = plateSubtitle();
-    const qr = await codedQr(D, url, qrPx, plate.slot);
+    const qr = await codedQr(D, url, qrPx);
     const canvas = document.createElement('canvas');
     canvas.width = qrPx === 80 * pxPerMm ? 210 * pxPerMm : Math.max(qr.width + 160, 1400);
     canvas.height = qrPx === 80 * pxPerMm ? 297 * pxPerMm : qr.height + 360;
@@ -236,7 +236,7 @@
 
   async function download(D, plate) {
     const url = location.origin + plate.path;
-    const qr = await codedQr(D, url, 420, plate.slot);
+    const qr = await codedQr(D, url, 420, isFundamental() ? branchName() : '');
     const card = document.createElement('canvas');
     card.width = 520;
     card.height = 540;
