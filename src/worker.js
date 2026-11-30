@@ -176,6 +176,28 @@ async function checkBaristaRows(env, shop, rows, user) {
   }
 }
 
+// Keeps every preset that belongs to someone else exactly as stored; takes the barista's own presets
+// (added, changed or removed) from what they sent, always stamped with their username.
+async function mergeBaristaPresets(env, shop, row, user) {
+  const stored = await env.DB.prepare(`SELECT data FROM ${shop.items} WHERE kind='setting' AND id='presets' AND deleted=0`).first();
+  let current = []; try { current = JSON.parse(stored?.data || '[]'); } catch (e) {}
+  if (!Array.isArray(current)) current = [];
+  const sent = row.x === true || row.x === 'true' || !Array.isArray(row.d) ? [] : row.d;
+  const mine = p => p && p.ownerUsername === user.username;
+  const othersById = new Map(current.filter(p => p && !mine(p)).map(p => [String(p.id), p]));
+  const own = sent.filter(p => p && typeof p === 'object' && p.id != null && !othersById.has(String(p.id)))
+    .slice(0, 200).map(p => ({ ...p, owner: user.name, ownerUsername: user.username }));
+  const ownById = new Map(own.map(p => [String(p.id), p]));
+  const out = [];
+  for (const p of current) {
+    if (!p) continue;
+    if (!mine(p)) out.push(p);
+    else if (ownById.has(String(p.id))) { out.push(ownById.get(String(p.id))); ownById.delete(String(p.id)); }
+  }
+  for (const p of ownById.values()) out.push(p);
+  return out;
+}
+
 async function readRoster(env) {
   const entries=await Promise.all([NATIVE,FUNDAMENTAL].map(async shop=>{
     await schema(env,shop);
@@ -480,8 +502,17 @@ const F = {
     const barista=account?.role==='barista' ? {...account.user} : null;
     if(barista&&shop!==NATIVE)barista.nativeName='';
     if (barista) {
-      await checkBaristaRows(env, shop, a.p_rows, barista);
-      for (const row of a.p_rows) row.d.v.ownerUsername=barista.username;
+      // Baristas may change the shared preset list, but only their own entries: the server merges them into the stored list.
+      const isPresets = row => row.k === 'setting' && row.i === 'presets';
+      const presetRow = a.p_rows.filter(isPresets).pop();
+      const rows = a.p_rows.filter(row => !isPresets(row));
+      if (presetRow) await upsert(env, shop, [{ k: 'setting', i: 'presets', d: await mergeBaristaPresets(env, shop, presetRow, barista), x: false }], false, null);
+      if (rows.length) {
+        await checkBaristaRows(env, shop, rows, barista);
+        for (const row of rows) row.d.v.ownerUsername=barista.username;
+        await upsert(env, shop, rows, false, barista);
+      }
+      return iso(Date.now());
     }
     await upsert(env, shop, a.p_rows, false, barista);
     return iso(Date.now());

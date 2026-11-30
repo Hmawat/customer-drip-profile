@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-7dFthAKlCDv7ecRASX7kjJOhtGe7BFNsS/gk/+hK9bU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-FsqvJk9YaUH8C7XMGgd3Jvf0TeY4xmwTWdGfShs3Ij4=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-7dFthAKlCDv7ecRASX7kjJOhtGe7BFNsS/gk/+hK9bU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pFK8PyKRGUfyd2ja/i9xH6qMkklf+aJ8cU/Iyca0Iyw=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -1377,7 +1377,8 @@ body[data-account-role="viewer"] [data-act="saverecipe"],
 body[data-account-role="viewer"] [data-act="editsnap"],
 body[data-account-role="viewer"] [data-act="brewlater"],
 body[data-account-role="viewer"] [data-act="tab"][data-t="addcoffee"],
-body:is([data-account-role="viewer"],[data-account-role="barista"]) :is(.quick,[data-act="pkmode"],[data-act="prnew"],[data-act="predit"],[data-act="prsave"],[data-act="prupdate"],[data-act="prdel"]){display:none!important}
+body:is([data-account-role="viewer"],[data-account-role="barista"]) :is(.quick,[data-act="pkmode"]){display:none!important}
+body[data-account-role="viewer"] :is([data-act="prnew"],[data-act="predit"],[data-act="prsave"],[data-act="prupdate"],[data-act="prdel"]){display:none!important}
 .plate-dialog{width:min(calc(100% - 32px),460px);max-height:calc(100% - 32px);margin:auto;overflow:auto;padding:clamp(16px,4vw,24px);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);background:var(--paper)}
 .plate-dialog::backdrop{background:#0006}
 .plate-dialog .f{margin-bottom:12px}
@@ -4395,7 +4396,8 @@ const setScope=(k,v)=>{scope[k]=v;try{localStorage.setItem(dripStorageKey('dp-sc
 const mineOnly=k=>!!curBarista()&&scope[k]!=='all';
 const scopeBtns=k=>curBarista()?'<div class="seg2" role="group"><button data-act="scope" data-k="'+k+'" data-v="mine" aria-pressed="'+(scope[k]!=='all')+'">'+D.tt('sc.mine')+'</button><button data-act="scope" data-k="'+k+'" data-v="all" aria-pressed="'+(scope[k]==='all')+'">'+D.tt('sc.all')+'</button></div>':'';
 const visPresets=()=>presets().filter(p=>!mineOnly('pr')||p.owner===curBarista());
-const canEditPreset=p=>!p.owner||!curBarista()||p.owner===curBarista()||D.caps.isOwner;
+/* With staff accounts a barista edits only their own presets (the server enforces the same); managers edit all. */
+const canEditPreset=p=>{if(D.account&&D.accountRole!=='manager')return !!p.ownerUsername&&p.ownerUsername===D.account.username;return !p.owner||!curBarista()||p.owner===curBarista()||D.caps.isOwner;};
 const liSubmit=async v=>{const n=LI.name,rec=baPins()[n],er=$('#li-err');const fail=m=>{LI.msg=m;const i=$('#li-pin');if(i){i.value='';i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');}if(er)er.textContent=m;liDots();};
   if(LI.step==='pin'){if(Date.now()<LI.until)return fail(D.T('li.locked').replace('{s}',Math.ceil((LI.until-Date.now())/1000)));
     if(!(rec&&rec.h)){try{await Promise.race([D.pull(true),new Promise(r=>setTimeout(r,4000))]);}catch(x){}}
@@ -4526,7 +4528,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="prne
     if(await doSave(D.T('pr.deleted'),()=>{D.S.presets=old;})){W=null;tab='beans';render();}return;}
   if(a==='prstore'){const name=String(W.name||'').trim();if(!name){toast(D.T('pr.namebad'));const n=$('#pr-name');if(n)n.focus();return;}
     if(!(+W.recipe.dose>0)){toast('Enter the coffee dose');return;}
-    const prev=presets().find(x=>x.id===W.editPresetId);const p={id:W.editPresetId||('pr-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),owner:prev?prev.owner:(curBarista()||undefined),name,dripper:W.dripper,recipe:Object.assign(clone(W.recipe),{waterTds:W.recipe.waterTds||''}),show:clone(W.show||{})};
+    const prev=presets().find(x=>x.id===W.editPresetId);const p={id:W.editPresetId||('pr-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),owner:prev?prev.owner:(curBarista()||undefined),ownerUsername:prev?prev.ownerUsername:(D.account?D.account.username:undefined),name,dripper:W.dripper,recipe:Object.assign(clone(W.recipe),{waterTds:W.recipe.waterTds||''}),show:clone(W.show||{})};
     const i=list.findIndex(x=>x.id===p.id);if(i<0)list.push(p);else list[i]=p;const old=D.S.presets;D.S.presets=list;
     if(await doSave(D.T(i<0?'pr.saved':'pr.updated'),()=>{D.S.presets=old;})){activePreset=p.id;try{localStorage.setItem(dripStorageKey('dp-preset'),p.id);}catch(x){}W=null;tab='beans';render();window.scrollTo(0,0);}return;}
 },true);
@@ -4536,10 +4538,10 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="edit
   if(a==='editcancel'){const id=W&&W.editId;W=null;resultId=id&&D.S.snaps.some(x=>x.id===id)?id:null;if(!resultId)tab='history';render();return;}
   if(a==='prpick'){activePreset=b.dataset.p;try{localStorage.setItem(dripStorageKey('dp-preset'),activePreset);}catch(x){}render();return;}
   if(!W)return;const list=presets().slice();
-  if(a==='prsave'){const n=await askName(D.T('pr.save'),'');if(!n)return;const p=Object.assign({id:'pr-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),owner:curBarista()||undefined,name:n},presetFromWork());
+  if(a==='prsave'){const n=await askName(D.T('pr.save'),'');if(!n)return;const p=Object.assign({id:'pr-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),owner:curBarista()||undefined,ownerUsername:D.account?D.account.username:undefined,name:n},presetFromWork());
     const old=D.S.presets;D.S.presets=list.concat([p]);W.presetId=p.id;if(await doSave(D.T('pr.saved'),()=>{D.S.presets=old;}))render();return;}
   const i=list.findIndex(x=>x.id===W.presetId);if(i<0)return;
-  if(a==='prupdate'){const n=await askName(D.T('pr.update'),list[i].name);if(!n)return;const old=D.S.presets;list[i]=Object.assign({id:list[i].id,owner:list[i].owner,name:n},presetFromWork());D.S.presets=list;if(await doSave(D.T('pr.updated'),()=>{D.S.presets=old;}))render();return;}
+  if(a==='prupdate'){const n=await askName(D.T('pr.update'),list[i].name);if(!n)return;const old=D.S.presets;list[i]=Object.assign({id:list[i].id,owner:list[i].owner,ownerUsername:list[i].ownerUsername,name:n},presetFromWork());D.S.presets=list;if(await doSave(D.T('pr.updated'),()=>{D.S.presets=old;}))render();return;}
   if(a==='prdel'){if(!await ask(D.tt('pr.del')+': <b>'+esc(list[i].name)+'</b>?',D.tt('pr.del')))return;const old=D.S.presets,gone=list[i].id;list.splice(i,1);D.S.presets=list;W.presetId=null;if(activePreset===gone){activePreset='';try{localStorage.removeItem(dripStorageKey('dp-preset'));}catch(x){}}if(await doSave(D.T('pr.deleted'),()=>{D.S.presets=old;}))render();return;}
 },true);
 app.addEventListener('change',e=>{if(e.target.id!=='pr-sel'||!W)return;e.stopPropagation();const p=presets().find(x=>x.id===e.target.value);if(p){applyPreset(W,p);toast(D.T('pr.h')+': '+p.name);}else W.presetId=null;render();},true);
