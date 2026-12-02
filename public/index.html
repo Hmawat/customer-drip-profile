@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-QyKCsWRy0845Vy4kf8THDfeGBA4gg47EZ8xnCPWjzK4=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-YxJZ8Tn0Cvg9cuCIeL2jplajKI+wJyy6AgWgX0vrsQo=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-tFWpUT/H2mVxGNnaMvpxCArFyevxLj9UmhekVAm/dV0=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-IDbFjfcadmU704sVd6w+skiNmEw7HAHYQSfLLqL6QbU=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -1176,6 +1176,8 @@ html.sc-open,html.sc-open body{overflow:hidden}
 .seg2 button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pr-head{flex-wrap:wrap}
 .pr-head .seg2{margin-inline:0}
+.pr-owner-filter{text-align:center;margin-bottom:16px}
+.pr-owner-filter .chips{margin-top:6px}
 .hs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .hs-head h2{margin:0}
 
@@ -2984,6 +2986,7 @@ D.TXT=[
   ['hs.h','Saved recipes'],['hs.time','Time'],['hs.cust','Customer'],['hs.bean','Bean'],['hs.dripper','Dripper'],['hs.barista','Barista'],
   ['hs.view','View'],['hs.qr','QR'],['hs.del','Delete'],['hs.empty','No saved recipes yet.'],['hs.cmp','Compare'],['hs.cmp.h','Compare recipes'],['hs.cmp.pick','Pick one more saved recipe to compare.'],['hs.cmp.clear','Clear'],['hs.cmp.diff','Differences are highlighted.'],['hs.c.bean','Bean'],['hs.c.dripper','Dripper'],['hs.c.pours','Pours'],['hs.c.tds','TDS'],['hs.c.yield','Yield OUT'],['hs.c.ext','EXT']]],
  ['Recipe saved (QR screen)',[
+  ['pr.owner.label','Set recipes by user'],['pr.owner.unassigned','Unassigned'],['pr.owner.empty','No set recipes for this user yet.'],
   ['qr.brand',BRANCH_PATH?'Coffee with Fundamental':'Coffee with Native'],['qr.mark',BRANCH_PATH?'Fundamental':'Coffee with Native'],['op.done','Photos optimized: {n} made smaller'],['li.h','Who\u2019s brewing?'],['li.help','Tap your name to start.'],['li.pin','Enter your 4-digit PIN'],['li.first','First time? Enter the starting PIN from your admin.'],['li.bad','Wrong PIN. Try again.'],['li.locked','Too many tries. Wait {s} seconds.'],['li.back','Back'],['li.new','Create your own 4-digit PIN'],['li.newhelp','You\u2019ll use it every time you sign in.'],['li.again','Enter it again to confirm'],['li.nomatch','The PINs don\u2019t match. Start again.'],['li.same','Choose a PIN different from the starting PIN.'],['li.welcome','Welcome, {n}'],['li.offline','PIN saved on this device. Connect to the internet so your other devices get it.'],['li.out','Switch barista'],['ba.ad.pinset','PIN set'],['ba.ad.pintemp','Starting PIN 0000 \u00b7 not signed in yet'],['ba.ad.reset','Reset PIN'],['ba.ad.rename','Rename'],['ba.ad.renameh','Rename barista'],['ba.ad.renamed','Renamed to {n}'],['ba.ad.resetq','Reset the PIN for {n}? They sign in with 0000 and create a new PIN.'],['ba.ad.resetok','PIN reset to 0000'],['pr.emptymine','You have no set recipes yet. Tap All to use the team\u2019s, or create your own.'],['px.btn','Adjust'],['px.h','Adjust photo'],['px.help','Drag the photo to choose what stays in frame. Use the slider to zoom. Applies everywhere this photo is shown.'],['px.zoom','Zoom'],['px.reset','Reset'],['px.save','Save position'],['px.saved','Photo position saved'],['px.label','Coffee label'],['pk.select','Choose coffees to present'],['pk.present','Present'],['pk.edit','Edit selection'],['pk.done','Done'],['pk.count','{n} selected'],['pk.clear','Clear'],['pk.help','Tap the coffees you want to show this customer.'],['pk.mine','Your selection'],['ba.h','Who\u2019s brewing?'],['ba.help','Tap your name. It fills in Prepared by and shows your own set recipes and recipes.'],['ba.none','Not set'],['ba.ad.h','Baristas'],['ba.ad.help','Names staff tap on Select Beans. The name appears as Prepared by on the customer page.'],['ba.ad.add','Add barista'],['ba.ad.ph','Barista name'],['ba.ad.empty','No baristas yet.'],['ba.ad.dup','That name is already on the list'],['ba.ad.added','Barista added'],['ba.ad.removed','Barista removed'],['sc.mine','Mine'],['sc.all','All'],['st.btn','Manage stock'],['st.h','Manage stock'],['st.pin','Stock PIN'],['st.pinhelp','Enter the stock PIN set by the admin.'],['st.unlock','Unlock'],['st.bad','Wrong PIN. Try again.'],['st.s.in','In stock'],['st.s.out','Out of stock'],['st.a.in','Make available'],['st.a.out','Mark sold out'],['st.nowout','is now out of stock'],['st.nowin','is back in stock'],['st.n','{n} out of stock'],['st.all','All in stock'],['st.in','In stock'],['st.out','Out of stock'],['st.help','Out-of-stock coffees stay visible to customers but can\u2019t be chosen, and move to the end of the list.'],['st.done','Done'],['st.marked','Marked out of stock'],['st.back','Back in stock'],['st.ad.h','Stock PIN'],['st.ad.help','Staff use this PIN to mark coffees out of stock. Default is 123456 until you change it.'],['st.ad.new','New stock PIN (at least 4 characters)'],['st.ad.save','Change stock PIN'],['st.ad.ok','Stock PIN changed'],['st.ad.short','Use at least 4 characters'],['st.count','out of stock'],['rs.resume','Continue recipe'],['rs.resume.edit','Continue editing'],['ed.btn','Edit recipe'],['ed.h','Editing a saved recipe'],['ed.help','Changes update the same customer link and QR code.'],['ed.save','Update recipe'],['ed.cancel','Cancel editing'],['ed.ok','Recipe updated. The customer link shows the changes.'],['hs.edit','Edit'],['pr.h','Set Recipe'],['pr.list.h','Set Recipes'],['pr.new','New set recipe'],['pr.new.h','New set recipe'],['pr.edit.h','Edit set recipe'],['pr.new.help','Set the dripper, dose, ratio and pours once. Then choose the set recipe and pick any coffee.'],['pr.store','Save set recipe'],['pr.editbtn','Edit'],['pr.manage','Manage set recipes'],['pr.delbtn','Delete'],['pr.pours','pours'],['pr.empty','No set recipes yet. Create one ahead of time, then choose it before picking a coffee.'],['pr.none','No set recipe'],['pr.help','Choose a set recipe first, then pick a coffee: the recipe is filled in for you.'],['pr.apply','Apply a set recipe'],['pr.save','Save as set recipe'],['pr.update','Update set recipe'],['pr.del','Delete set recipe'],['pr.name','Set recipe name'],['pr.saved','Set recipe saved'],['pr.updated','Set recipe updated'],['pr.deleted','Set recipe deleted'],['pr.active','Set Recipe'],['upd.msg','A new version of the app is ready.'],['upd.go','Update'],['pr.namebad','Give the set recipe a name'],['bl.add','Add TDS / Yield'],['bl.edit','Edit TDS / Yield'],['bl.h','Brew result'],['bl.help','Measure after brewing. The customer\u2019s QR link shows the new values right away, no new QR needed.'],['bl.show','Show on the customer page'],['bl.save','Save result'],['bl.ok','Brew result saved. The customer link is updated.'],['bl.bad','Enter TDS and Yield as numbers.'],['rs.h','Recipe saved'],['rs.lead','Scan to see your coffee'],['rs.brewed','Brewed for'],['rs.scan','Scan to open the coffee profile'],
   ['rs.nourl','The page address is unknown, so no QR can be made. Enter it under Select Beans, in Page address.'],
   ['rs.jpeg','Download Image'],['rs.copy','Copy link'],['rs.cview','Customer view'],['rs.next','Next customer'],['rs.qr.h','Create QR code'],['rs.qr.l','Page address (https://)'],['rs.qr.help','The QR code opens this page on the phone of the customer, so it needs an online https:// address. Host this file (for example on your cafe website) and paste its address here. The recipe travels inside the QR link, so the customer needs no login.'],['rs.qr.btn','Create QR code'],['rs.qr.change','Change address'],['rs.qr.err','The address must start with https://']]],
@@ -3700,7 +3703,7 @@ D.downloadJpeg=async(s,toast,showImage)=>{
 })();
 
 </script>
-<script src="/accounts.js?v=4"></script>
+<script src="/accounts.js?v=5"></script>
 <script src="/plates.js?v=13"></script>
 <script>/* Barista flow, Add Coffee, Admin Settings and customer view */
 (function(){
@@ -3857,9 +3860,11 @@ const viewBeans=()=>{
   const list0=BEANS.filter(b=>(!filt.p||b.process===filt.p)&&(!filt.f||(filt.f==='_'?!b.folder:b.folder===filt.f))&&(!q||(b.name+b.country+b.region+b.farm+(b.farmer||'')).toLowerCase().includes(q)));
   const list=list0.filter(b=>!b.oos).concat(list0.filter(b=>b.oos));
   const bl=baristas(),cb=curBarista(),baRow=bl.length?'<section class="sec ba-row"><h2>'+T('ba.h')+'</h2><div class="chips">'+bl.map(n=>'<button class="chip ba-chip" data-act="bapick" data-n="'+esc(n)+'" aria-pressed="'+(n===cb)+'"><span class="ba-av" aria-hidden="true">'+esc(Array.from(n)[0].toUpperCase())+'</span>'+esc(n)+'</button>').join('')+'</div><p class="cap">'+T('ba.help')+'</p></section>':'';
-  const pl=visPresets(),ap=visPresets().find(x=>x.id===activePreset),presetRow='<section class="sec preset-row"><div class="pr-head"><h2>'+T('pr.list.h')+'</h2>'+scopeBtns('pr')+'<button class="btn" data-act="prnew">+ '+T('pr.new')+'</button></div>'+
+  const groups=D.account?.admin?currentPresetGroups():null;
+  const pl=visPresets(groups),ap=pl.find(x=>x.id===activePreset),presetRow='<section class="sec preset-row"><div class="pr-head"><h2>'+T('pr.list.h')+'</h2>'+(groups?'':scopeBtns('pr'))+'<button class="btn" data-act="prnew">+ '+T('pr.new')+'</button></div>'+
+   (groups?presetOwnerButtons(groups):'')+
    (pl.length?'<div class="chips"><button class="chip" data-act="prpick" data-p="" aria-pressed="'+!ap+'">'+T('pr.none')+'</button>'+pl.map(x=>'<button class="chip" data-act="prpick" data-p="'+esc(x.id)+'" aria-pressed="'+(x.id===activePreset)+'">'+esc(x.name)+'</button>').join('')+'</div>'+
-   (ap?'<p class="pr-sum">'+esc(D.dName(ap.dripper))+' · '+esc(ap.recipe.dose)+' g · 1:'+esc(ap.recipe.ratio)+' · '+esc(ap.recipe.temp)+'°C · '+(ap.recipe.pours.length+1)+' '+T('pr.pours')+(ap.owner?' · '+esc(ap.owner):'')+''+'</p>':'')+'<p class="cap">'+T('pr.help')+'</p>':'<p class="cap">'+T(presets().length?'pr.emptymine':'pr.empty')+'</p>')+prManage()+'</section>';
+   (ap?'<p class="pr-sum">'+esc(D.dName(ap.dripper))+' · '+esc(ap.recipe.dose)+' g · 1:'+esc(ap.recipe.ratio)+' · '+esc(ap.recipe.temp)+'°C · '+(ap.recipe.pours.length+1)+' '+T('pr.pours')+(ap.owner?' · '+esc(ap.owner):'')+''+'</p>':'')+'<p class="cap">'+T('pr.help')+'</p>':'<p class="cap">'+T(groups&&presetOwner?'pr.owner.empty':presets().length?'pr.emptymine':'pr.empty')+'</p>')+prManage(groups?pl:presets())+'</section>';
   const wb=W&&!W.presetEdit?(bean(W.beanId)||W.beanSnap):null,resume=wb?'<button class="resume" data-act="tab" data-t="recipe"><span><b>'+T(W.editId?'rs.resume.edit':'rs.resume')+'</b>'+esc(wb.name)+(W.customer?' · '+esc(W.customer):'')+'</span><span aria-hidden="true">›</span></button>':'';
   const nOos=BEANS.filter(b=>b.oos).length;
   const float=selMode?'<div class="pk-float" id="pk-float"><b>'+esc(D.T('pk.count').replace('{n}',myPicks().length))+'</b><button class="lnk" data-act="pkclear">'+T('pk.clear')+'</button><button class="btn" data-act="pkdone">'+T('pk.done')+'</button></div>':'';
@@ -4336,7 +4341,7 @@ app.addEventListener('click',async e=>{
      if(ok){if(ed){if(W&&W.beanId===ed.id)W.notes=syncNotes(W.notes,oldF,flavors);CD=null;tab='admin';}else CD={id:null,v:{},notes:[],label:[],done:nid};render();window.scrollTo(0,0);}
      break;}
    case 'accountout':window.DripAccounts.signOut();break;
-   case 'tab':{const t=el.dataset.t;if(t==='addcoffee'&&CD&&(CD.id||CD.done))CD=null;tab=t;resultId=null;render();break;}
+   case 'tab':{const t=el.dataset.t;if(tab==='admin'&&t==='beans')loadPresetDirectory();if(t==='addcoffee'&&CD&&(CD.id||CD.done))CD=null;tab=t;resultId=null;render();break;}
    case 'proc':filt.p=el.dataset.p;render();break;
    case 'pick':W=newWork(bean(id));{const p=visPresets().find(x=>x.id===activePreset);if(p)applyPreset(W,p);}tab='recipe';render();window.scrollTo(0,0);break;
    case 'dripper':W._shares=null;W.dripper=el.dataset.d;W.recipe=Object.assign(clone(STD[W.dripper]),{waterTds:W.recipe.waterTds});render();toast(D.T('rc.dr.std')+': '+D.dName(W.dripper));break;
@@ -4468,10 +4473,57 @@ const scopeBtns=k=>curBarista()&&!(k==='pr'&&prOnlyMine())?'<div class="seg2" ro
 const ownPreset=p=>D.account?(p.ownerUsername?p.ownerUsername===D.account.username:p.owner===D.account.name):p.owner===curBarista();
 /* Staff accounts: everyone sees only their own set recipes; only the admin sees everyone's (Mine/All). */
 const prOnlyMine=()=>!!D.account&&!D.account.admin;
-const visPresets=()=>presets().filter(p=>prOnlyMine()?ownPreset(p):(!mineOnly('pr')||ownPreset(p)));
+const groupPresetOwners=(recipes,users,branch)=>{
+  const groups=new Map(),aliases=new Map(),directory=new Map(users.map(user=>[user.username,user]));
+  for(const user of users){
+    if(!user.roles?.[branch])continue;
+    const key='user:'+user.username;
+    if(!user.archived)groups.set(key,{name:user.name,username:user.username,recipes:[]});
+    for(const name of new Set([user.name,branch==='native'&&user.nativeName].filter(Boolean))){
+      aliases.set(name,aliases.has(name)?null:key);
+    }
+  }
+  for(const recipe of recipes){
+    const owner=recipe.owner;
+    const key=recipe.ownerUsername?'user:'+recipe.ownerUsername:
+      owner?(aliases.get(owner)||'legacy:'+owner):'unassigned';
+    if(!groups.has(key)){
+      const user=key.startsWith('user:')?directory.get(key.slice(5)):null;
+      groups.set(key,{name:user?.name||owner||recipe.ownerUsername||'',username:user?.username,recipes:[]});
+    }
+    groups.get(key).recipes.push(recipe);
+  }
+  return groups;
+};
+let presetOwner='',presetDirectory=null;
+const currentPresetGroups=()=>groupPresetOwners(presets(),[D.account,...(presetDirectory||[])],BRANCH_PATH?'fundamental':'native');
+const loadPresetDirectory=()=>{
+  if(!D.account?.admin)return;
+  window.DripAccounts.listUsers().then(({users,archived})=>{
+    presetDirectory=users.concat((archived||[]).map(user=>({...user,archived:true})));
+  }).catch(()=>{presetDirectory??=[];}).finally(()=>{
+    if(!D.account?.admin)return;
+    if(presetOwner&&!currentPresetGroups().has(presetOwner))presetOwner='';
+    if(tab==='beans'&&!resultId&&!hashId()&&safeToRender())render();
+  });
+};
+const presetOwnerButtons=groups=>{
+  const choices=(presetDirectory===null?[]:[...groups]).sort((a,b)=>a[1].name.localeCompare(b[1].name,'th'));
+  const button=(key,label)=>'<button type="button" class="chip" data-act="prperson" data-owner="'+esc(key)+'" aria-pressed="'+(presetOwner===key)+'">'+esc(label)+'</button>';
+  return '<div class="pr-owner-filter"><span class="lbl">'+T('pr.owner.label')+'</span><div class="chips" role="group" aria-label="'+esc(T('pr.owner.label'))+'">'+
+    button('',T('sc.all'))+choices.map(([key,group])=>{
+      const duplicate=choices.some(([other,item])=>other!==key&&item.name===group.name);
+      const label=key==='unassigned'?T('pr.owner.unassigned'):group.name+(duplicate&&group.username?' (@'+group.username+')':'');
+      return button(key,label);
+    }).join('')+'</div></div>';
+};
+const visPresets=(groups=null)=>{
+  if(D.account?.admin)return presetOwner?(groups||currentPresetGroups()).get(presetOwner)?.recipes||[]:presets();
+  return presets().filter(p=>prOnlyMine()?ownPreset(p):(!mineOnly('pr')||ownPreset(p)));
+};
 /* With staff accounts everyone edits only their own presets; only the admin edits all (the server enforces the same). */
 /* Every preset this person may change, with Edit and Delete, right on the Select Beans page (no coffee needed). */
-const prManage=()=>{const mine=presets().filter(p=>canEditPreset(p));if(!mine.length)return '';
+const prManage=(list)=>{const mine=list.filter(p=>canEditPreset(p));if(!mine.length)return '';
   return '<details class="pr-manage"><summary>'+T('pr.manage')+' ('+mine.length+')</summary><ul>'+mine.map(p=>'<li><span><b>'+esc(p.name)+'</b><small>'+esc(D.dName(p.dripper))+' · '+esc(p.recipe&&p.recipe.dose)+' g'+(p.owner?' · '+esc(p.owner):'')+'</small></span>'+
     '<span class="acts"><button class="btn ghost" data-act="predit" data-p="'+esc(p.id)+'">'+T('pr.editbtn')+'</button><button class="btn ghost danger" data-act="prdelq" data-p="'+esc(p.id)+'">'+T('pr.delbtn')+'</button></span></li>').join('')+'</ul></details>';};
 /* Saved recipes: staff may edit only their own (recipe, TDS / yield); the admin may edit all. Others are view-only. */
@@ -4500,8 +4552,14 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="lipi
   if(a==='liout'){signOut();LI={step:'names',name:'',first:'',tries:0,until:0,msg:''};render();window.scrollTo(0,0);return;}
   if(a==='bareset'){if(!D.caps.isOwner)return;const n=b.dataset.n;if(!await ask(esc(D.T('ba.ad.resetq').replace('{n}',n)),D.tt('ba.ad.reset')))return;const m=Object.assign({},baPins()),old=D.S.baPins;delete m[n];D.S.baPins=m;if(await doSave(D.T('ba.ad.resetok'),()=>{D.S.baPins=old;}))render();return;}
 },true);
-app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="bapick"],[data-act="scope"],[data-act="baadd"],[data-act="badel"]');if(!b)return;e.stopPropagation();const a=b.dataset.act;
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="bapick"],[data-act="prperson"],[data-act="scope"],[data-act="baadd"],[data-act="badel"]');if(!b)return;e.stopPropagation();const a=b.dataset.act;
   if(a==='bapick'){setBarista(b.dataset.n);render();return;}
+  if(a==='prperson'&&D.account?.admin){
+    presetOwner=b.dataset.owner;
+    render();
+    [...app.querySelectorAll('[data-act="prperson"]')].find(button=>button.dataset.owner===presetOwner)?.focus();
+    return;
+  }
   if(a==='scope'){setScope(b.dataset.k,b.dataset.v);if(b.dataset.k==='hs')historyFilter.person='';render();return;}
   if(!D.caps.isOwner)return;const list=baristas().slice(),old=D.S.baristas;
   if(a==='baadd'){const i=$('#ba-new'),v=(i&&i.value||'').trim().slice(0,30);if(!v)return;if(list.some(x=>x.toLowerCase()===v.toLowerCase())){toast(D.T('ba.ad.dup'));return;}
@@ -4617,7 +4675,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="prne
     if(!(+W.recipe.dose>0)){toast('Enter the coffee dose');return;}
     const prev=presets().find(x=>x.id===W.editPresetId);const p={id:W.editPresetId||('pr-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),owner:prev?prev.owner:(curBarista()||undefined),ownerUsername:prev?prev.ownerUsername:(D.account?D.account.username:undefined),name,dripper:W.dripper,recipe:Object.assign(clone(W.recipe),{waterTds:W.recipe.waterTds||''}),show:clone(W.show||{})};
     const i=list.findIndex(x=>x.id===p.id);if(i<0)list.push(p);else list[i]=p;const old=D.S.presets;D.S.presets=list;
-    if(await doSave(D.T(i<0?'pr.saved':'pr.updated'),()=>{D.S.presets=old;})){activePreset=p.id;try{localStorage.setItem(dripStorageKey('dp-preset'),p.id);}catch(x){}W=null;tab='beans';render();window.scrollTo(0,0);}return;}
+    if(await doSave(D.T(i<0?'pr.saved':'pr.updated'),()=>{D.S.presets=old;})){if(presetOwner&&!visPresets().some(item=>item.id===p.id))presetOwner='';activePreset=p.id;try{localStorage.setItem(dripStorageKey('dp-preset'),p.id);}catch(x){}W=null;tab='beans';render();window.scrollTo(0,0);}return;}
 },true);
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="editsnap"],[data-act="editcancel"],[data-act="prpick"],[data-act="prsave"],[data-act="prupdate"],[data-act="prdel"]');if(!b)return;e.stopPropagation();
   const a=b.dataset.act;
@@ -4726,6 +4784,7 @@ app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='join-code'
     if(D.accountRole!=='barista')scope.hs='all';
     scope.pr='all';
     if(D.caps.isOwner)stockOk=true;
+    loadPresetDirectory();
   }else try{D.caps.isOwner=sessionStorage.getItem(dripStorageKey('dp-admin'))==='1';}catch(x){D.caps.isOwner=false;}
   await sync();
   if(D.sync.bg)D.sync.bg.then(ch=>{if(!ch)return;applyBeans();D.applyTheme();if(route.hash.indexOf('#s=')===0||hashId())return;if(safeToRender())render();else pendingRender=true;});

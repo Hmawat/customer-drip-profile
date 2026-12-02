@@ -304,7 +304,7 @@
     return true;
   }
 
-  window.DripAccounts={boot,signOut,home:accountHome,branches,urls,
+  window.DripAccounts={boot,signOut,home:accountHome,branches,urls,listUsers:()=>request('users'),
     mountPassword:(mount,user)=>passwordForm(user,false,false,mount),
     mountUsers:(mount,branch)=>users(mount,branch).catch(e=>{if(mount.isConnected)mount.textContent=error(e);})};
 })();
