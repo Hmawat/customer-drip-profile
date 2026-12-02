@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-QyKCsWRy0845Vy4kf8THDfeGBA4gg47EZ8xnCPWjzK4=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-ZjgJHgFWOgTOCze3dEvCGHfiyzyRICR3UCXesHpBxZ4=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-QyKCsWRy0845Vy4kf8THDfeGBA4gg47EZ8xnCPWjzK4=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-SVUZ8bRtmTL0Q5TsLi+7G7rJCpyBspIP+DVXPN7NmH0=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -3857,7 +3857,7 @@ const viewBeans=()=>{
   const list0=BEANS.filter(b=>(!filt.p||b.process===filt.p)&&(!filt.f||(filt.f==='_'?!b.folder:b.folder===filt.f))&&(!q||(b.name+b.country+b.region+b.farm+(b.farmer||'')).toLowerCase().includes(q)));
   const list=list0.filter(b=>!b.oos).concat(list0.filter(b=>b.oos));
   const bl=baristas(),cb=curBarista(),baRow=bl.length?'<section class="sec ba-row"><h2>'+T('ba.h')+'</h2><div class="chips">'+bl.map(n=>'<button class="chip ba-chip" data-act="bapick" data-n="'+esc(n)+'" aria-pressed="'+(n===cb)+'"><span class="ba-av" aria-hidden="true">'+esc(Array.from(n)[0].toUpperCase())+'</span>'+esc(n)+'</button>').join('')+'</div><p class="cap">'+T('ba.help')+'</p></section>':'';
-  const pl=visPresets(),ap=presets().find(x=>x.id===activePreset),presetRow='<section class="sec preset-row"><div class="pr-head"><h2>'+T('pr.list.h')+'</h2>'+scopeBtns('pr')+'<button class="btn" data-act="prnew">+ '+T('pr.new')+'</button></div>'+
+  const pl=visPresets(),ap=visPresets().find(x=>x.id===activePreset),presetRow='<section class="sec preset-row"><div class="pr-head"><h2>'+T('pr.list.h')+'</h2>'+scopeBtns('pr')+'<button class="btn" data-act="prnew">+ '+T('pr.new')+'</button></div>'+
    (pl.length?'<div class="chips"><button class="chip" data-act="prpick" data-p="" aria-pressed="'+!ap+'">'+T('pr.none')+'</button>'+pl.map(x=>'<button class="chip" data-act="prpick" data-p="'+esc(x.id)+'" aria-pressed="'+(x.id===activePreset)+'">'+esc(x.name)+'</button>').join('')+'</div>'+
    (ap?'<p class="pr-sum">'+esc(D.dName(ap.dripper))+' · '+esc(ap.recipe.dose)+' g · 1:'+esc(ap.recipe.ratio)+' · '+esc(ap.recipe.temp)+'°C · '+(ap.recipe.pours.length+1)+' '+T('pr.pours')+(ap.owner?' · '+esc(ap.owner):'')+''+'</p>':'')+'<p class="cap">'+T('pr.help')+'</p>':'<p class="cap">'+T(presets().length?'pr.emptymine':'pr.empty')+'</p>')+prManage()+'</section>';
   const wb=W&&!W.presetEdit?(bean(W.beanId)||W.beanSnap):null,resume=wb?'<button class="resume" data-act="tab" data-t="recipe"><span><b>'+T(W.editId?'rs.resume.edit':'rs.resume')+'</b>'+esc(wb.name)+(W.customer?' · '+esc(W.customer):'')+'</span><span aria-hidden="true">›</span></button>':'';
@@ -4338,7 +4338,7 @@ app.addEventListener('click',async e=>{
    case 'accountout':window.DripAccounts.signOut();break;
    case 'tab':{const t=el.dataset.t;if(t==='addcoffee'&&CD&&(CD.id||CD.done))CD=null;tab=t;resultId=null;render();break;}
    case 'proc':filt.p=el.dataset.p;render();break;
-   case 'pick':W=newWork(bean(id));{const p=presets().find(x=>x.id===activePreset);if(p)applyPreset(W,p);}tab='recipe';render();window.scrollTo(0,0);break;
+   case 'pick':W=newWork(bean(id));{const p=visPresets().find(x=>x.id===activePreset);if(p)applyPreset(W,p);}tab='recipe';render();window.scrollTo(0,0);break;
    case 'dripper':W._shares=null;W.dripper=el.dataset.d;W.recipe=Object.assign(clone(STD[W.dripper]),{waterTds:W.recipe.waterTds});render();toast(D.T('rc.dr.std')+': '+D.dName(W.dripper));break;
    case 'addpour':{const r=W.recipe;r.pours.push({t:nextPourTime(r),w:0});splitPours(r);W._shares=null;render();break;}
    case 'delpour':W.recipe.pours.splice(+el.dataset.i,1);syncBloom(W.recipe);splitPours(W.recipe);W._shares=null;render();break;
@@ -4464,8 +4464,11 @@ const setBarista=n=>{if(D.account)return;try{if(n)localStorage.setItem(dripStora
 let scope={pr:'mine',hs:'mine'};try{Object.assign(scope,JSON.parse(localStorage.getItem(dripStorageKey('dp-scope'))||'{}'));}catch(e){}
 const setScope=(k,v)=>{scope[k]=v;try{localStorage.setItem(dripStorageKey('dp-scope'),JSON.stringify(scope));}catch(e){}};
 const mineOnly=k=>!!curBarista()&&scope[k]!=='all';
-const scopeBtns=k=>curBarista()?'<div class="seg2" role="group"><button data-act="scope" data-k="'+k+'" data-v="mine" aria-pressed="'+(scope[k]!=='all')+'">'+D.tt('sc.mine')+'</button><button data-act="scope" data-k="'+k+'" data-v="all" aria-pressed="'+(scope[k]==='all')+'">'+D.tt('sc.all')+'</button></div>':'';
-const visPresets=()=>presets().filter(p=>!mineOnly('pr')||p.owner===curBarista());
+const scopeBtns=k=>curBarista()&&!(k==='pr'&&prOnlyMine())?'<div class="seg2" role="group"><button data-act="scope" data-k="'+k+'" data-v="mine" aria-pressed="'+(scope[k]!=='all')+'">'+D.tt('sc.mine')+'</button><button data-act="scope" data-k="'+k+'" data-v="all" aria-pressed="'+(scope[k]==='all')+'">'+D.tt('sc.all')+'</button></div>':'';
+const ownPreset=p=>D.account?(p.ownerUsername?p.ownerUsername===D.account.username:p.owner===D.account.name):p.owner===curBarista();
+/* Staff accounts: everyone sees only their own set recipes; only the admin sees everyone's (Mine/All). */
+const prOnlyMine=()=>!!D.account&&!D.account.admin;
+const visPresets=()=>presets().filter(p=>prOnlyMine()?ownPreset(p):(!mineOnly('pr')||ownPreset(p)));
 /* With staff accounts everyone edits only their own presets; only the admin edits all (the server enforces the same). */
 /* Every preset this person may change, with Edit and Delete, right on the Select Beans page (no coffee needed). */
 const prManage=()=>{const mine=presets().filter(p=>canEditPreset(p));if(!mine.length)return '';
@@ -4536,7 +4539,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act="stoc
   if(!D.caps.isOwner)return;const i=$('#st-new'),v=(i&&i.value||'').trim();if(v.length<4){toast(D.T('st.ad.short'));return;}
   const old=D.S.stockPin;D.S.stockPin=await hp(v);if(await doSave(D.T('st.ad.ok'),()=>{D.S.stockPin=old;})){stockOk=false;try{sessionStorage.removeItem(dripStorageKey('dp-stock'));}catch(x){}render();}},true);
 /* ---------- Coffee showcase: full-screen profiles the customer swipes through before choosing ---------- */
-const chooseBean=id=>{const b=bean(id);if(!b)return;W=newWork(b);const p=presets().find(x=>x.id===activePreset);if(p)applyPreset(W,p);tab='recipe';resultId=null;render();window.scrollTo(0,0);};
+const chooseBean=id=>{const b=bean(id);if(!b)return;W=newWork(b);const p=visPresets().find(x=>x.id===activePreset);if(p)applyPreset(W,p);tab='recipe';resultId=null;render();window.scrollTo(0,0);};
 const showPage=b=>{const ph=photosOf(b.id),hero=beanImg(b),notes=uniqNotes(b.flavors);
   const spec=[['variety',b.variety],['process',b.process],['altitude',b.altitude],['roast',b.roast],['region',b.region]].filter(x=>x[1]).map(x=>'<div><dt>'+T('cp.l.'+x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
   const gal=ph.farm.concat(ph.origin).filter(u=>u&&u!==hero).slice(0,4);
