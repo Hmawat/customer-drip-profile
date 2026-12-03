@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-tFWpUT/H2mVxGNnaMvpxCArFyevxLj9UmhekVAm/dV0=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-IDbFjfcadmU704sVd6w+skiNmEw7HAHYQSfLLqL6QbU=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-o+9PX5UckjoZPetFS8b4bLxMnypNVSh85B+qjX3DAtc=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-3aXjOHBJiow2lg8EwBAMdBFZ8ajDQ46KuCNjMLycsTY=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -3374,7 +3374,7 @@ D.ico=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="fal
 D.showOn=(s,k)=>k==='brew'?!!(s.show&&s.show.brew):!(s.show&&s.show[k]===false);
 D.secs=t=>{const m=/^(\d+):([0-5]\d)$/.exec(String(t==null?'':t).trim());return m?(+m[1])*60+(+m[2]):null;};
 D.mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
-D.recipeHtml=(s,T,dripper)=>{
+D.recipeHtml=(s,T,dripper,staffView)=>{
   const r=s.recipe||{},on=k=>D.showOn(s,k),L=D.T,water=D.water(r),dose=+r.dose||0;
   const has=v=>v!==''&&v!=null&&isFinite(+v);
   const tile=(ic,v,u,cap)=>'<div class="cv-t">'+(ic?D.ico(ic):'')+'<b>'+esc(v)+(u?'<small>'+esc(u)+'</small>':'')+'</b><span>'+esc(cap)+'</span></div>';
@@ -3387,7 +3387,7 @@ D.recipeHtml=(s,T,dripper)=>{
   if(on('time')&&r.time)t.push(tile('clock',String(r.time),'',L('cp.time')));
   if(on('wtds')&&has(r.waterTds)&&+r.waterTds>0)t.push(tile('drop',String(r.waterTds),'ppm',L('cp.tds')));
   let left=t.length?'<div class="cv-tiles">'+t.join('')+'</div>':'',right='';
-  if(on('brew')){
+  if(staffView||on('brew')){
     const b=s.brew||{},q=[];
     if(has(b.tds)&&b.tds!=='')q.push(tile('',b.tds,'%',L('cp.res.tds')));
     if(has(b.yield)&&b.yield!=='')q.push(tile('',b.yield,'g',L('cp.res.yield')));
@@ -3444,7 +3444,7 @@ D.wheelHtml=(s,T)=>{
 
 
 D.reviewUrl=()=>{const u=String(D.T('cp.review.url')||'').trim();return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';};
-D.profileHtml=s=>{
+D.profileHtml=(s,staffView)=>{
   const rv=D.reviewUrl();
   const b=s.bean,T=D.tt,dripper=D.dName(s.dripper),by=D.person(s.barista);
   const src=D.coffeeImg(s)||D.heroSrc(s);
@@ -3462,7 +3462,7 @@ D.profileHtml=s=>{
   const taste=(fl||s.message)?'<section class="cv-taste"><div class="cv-in">'+head(T('cp.flavor'),T('cp.flavor.tag'),fl?'<span class="cv-count">'+nN+' '+esc(D.T('cp.notecount'))+'</span>':'')+(fl?'<div class="cv-flcard">'+fl+'</div>':'')+(s.message?'<blockquote class="cv-q"><p>'+esc(s.message)+'</p>'+(by?'<cite>'+esc(by)+'</cite>':'')+'</blockquote>':'')+'</div></section>':'';
   const ph=D.photoList(s);
   const gal=ph.length?'<section class="cv-gal"><div class="cv-in">'+head(T('cp.origin'),T('cp.origin.tag'))+'</div><div class="cv-photos">'+ph.map(p=>'<figure><img loading="lazy" alt="'+esc(p.cap)+'" src="'+esc(p.src)+'"><figcaption>'+esc(p.cap)+'</figcaption></figure>').join('')+'</div></section>':'';
-  return '<article class="profile cv">'+hero+specs+D.recipeHtml(s,T,dripper)+taste+gal+
+  return '<article class="profile cv">'+hero+specs+D.recipeHtml(s,T,dripper,staffView)+taste+gal+
     '<footer class="cv-foot"><div class="cv-in"><p>'+T('cp.enjoy')+'</p>'+(rv?'<p class="cv-rv-lead">'+T('cp.review.lead')+'</p><a class="cv-btn cv-review" href="'+esc(rv)+'" target="_blank" rel="noopener">'+esc(D.T('cp.review'))+' <span aria-hidden="true">↗</span></a>':'')+
     '<button class="cv-btn'+(rv?' cv-btn2':'')+'" data-act="jpeg" data-id="'+esc(s.id)+'">'+esc(T('cp.jpeg'))+'</button></div></footer></article>';
 };
@@ -3791,7 +3791,7 @@ const recipeNotesTop=b=>{const bn=uniqNotes(b.flavors),extra=W.notes.filter(n=>!
   const chip=n=>'<button class="chip" data-act="note" data-n="'+esc(n)+'" aria-pressed="'+W.notes.includes(n)+'">'+noteChipDot(n)+esc(n)+'</button>';
   return (bn.length?'<div class="cat lbl">'+T('rc.notes.bean')+'</div><div class="chips">'+bn.map(chip).join('')+'</div><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="usenotes">'+T('rc.notes.usebean')+'</button></div>':'')+
    (extra.length?'<div class="cat lbl">'+T('rc.notes.custom')+'</div><div class="chips">'+extra.map(chip).join('')+'</div>':'');};
-const hashId=()=>{const h=route.hash.replace(/^#/,'');return /^p-[a-z0-9]+$/.test(h)?h:'';};
+const hashId=()=>route.hash.match(/^#(?:staff=)?(p-[a-z0-9]+)$/)?.[1]||'';
 let tt;
 const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),3200);};
 const photosOf=id=>{const p=D.S.photos[id]||{};return {label:(p.label||[]).slice(0,1),farm:(p.farm||[]).slice(),origin:(p.origin||[]).slice()};};
@@ -4026,7 +4026,7 @@ const viewHistory=()=>{
   const cell=(key,value)=>'<td role="cell" data-label="'+esc(T('hs.'+key))+'">'+esc(value)+'</td>';
   const rows=shown.map(s=>'<tr role="row">'+
     cell('time',historyDay(s.createdAt)?historyDateLabel.format(new Date(s.createdAt)):'-')+
-    cell('cust',s.customer||'-')+cell('bean',s.bean.name)+cell('dripper',D.dName(s.dripper))+cell('barista',s.barista||'-')+'<td role="cell"><div class="acts"><button class="chip" data-act="open" data-id="'+s.id+'">'+T('hs.view')+'</button>'+(canEditSnap(s)?'<button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button>':'')+'<button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
+    cell('cust',s.customer||'-')+cell('bean',s.bean.name)+cell('dripper',D.dName(s.dripper))+cell('barista',s.barista||'-')+'<td role="cell"><div class="acts"><button class="chip" data-act="openstaff" data-id="'+s.id+'">'+T('hs.view')+'</button>'+(canEditSnap(s)?'<button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button>':'')+'<button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
     (D.caps.isOwner?'<button class="chip" data-act="del" data-id="'+s.id+'">'+T('hs.del')+'</button>':'')+'</div></td></tr>').join('');
   return '<div class="hs-head"><h2>'+T('hs.h')+' ('+shown.length+')</h2>'+scopeBtns('hs')+'</div>'+historyFiltersHtml(eligible)+cmpHtml()+
     (historyFilter.mode==='range'&&historyFilter.start&&historyFilter.end&&historyFilter.start>historyFilter.end?'<p class="err hs-empty" role="alert">The end date must be on or after the start date.</p>':
@@ -4097,10 +4097,10 @@ const viewResult=()=>{
    '<div class="rs-links"><button class="lnk" data-act="jpeg" data-id="'+s.id+'">'+T('rs.jpeg')+'</button>'+'<button class="lnk" data-act="open" data-id="'+s.id+'">'+T('rs.cview')+'</button>'+(canEditSnap(s)?'<button class="lnk" data-act="editsnap" data-id="'+s.id+'">'+T('ed.btn')+'</button><button class="lnk" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button>':'')+'</div>'+(s.brew&&(s.brew.tds||s.brew.yield)?'<p class="rs-brew">TDS '+esc(s.brew.tds||'–')+'% · Yield '+esc(s.brew.yield||'–')+' g · EXT '+esc(s.brew.ext||'–')+'%</p>':'')+'</section>';
 };
 const viewSnap=s=>D.profileHtml(s);
-const viewCustomer=id=>{
+const viewCustomer=(id,staffView)=>{
   const s0=D.S.snaps.find(x=>x.id===id),s=s0&&!D.hasPhotos(s0)&&s0.bean?Object.assign({},s0,{photos:Object.assign({},photosOf(s0.bean.id),{pos:(D.S.photos[s0.bean.id]||{}).pos})}):s0;
   if(!s)return '<div class="profile cv-msg"><h1>'+T('cp.nf.h')+'</h1><p>'+T('cp.nf.p')+'</p>'+(D.caps.canEdit?'<button class="btn" data-act="back">'+T('cp.back')+'</button>':'')+'</div>';
-  return (D.caps.canEdit?'<div class="cv-back"><button class="cv-link" data-act="back">'+T('cp.back')+'</button></div>':'')+D.profileHtml(s);
+  return (D.caps.canEdit?'<div class="cv-back"><button class="cv-link" data-act="back">'+T('cp.back')+'</button></div>':'')+D.profileHtml(s,staffView);
 };
 
 /* ---------- render + events ---------- */
@@ -4138,7 +4138,7 @@ const render=()=>{
   if(D.publicProfile){
     D.L=D.shared?Object.assign({},D.S.labels||{},D.shared.labels||{}):null;
     app.innerHTML=D.shared?viewSnap(D.shared):'<div class="profile cv-msg"><h1>'+T('cp.err.h')+'</h1><p>'+T('cp.err.p')+'</p></div>';return;}
-  if(showHistoryRecipe){app.innerHTML=viewCustomer(id);return;}
+  if(showHistoryRecipe){app.innerHTML=viewCustomer(id,route.hash.startsWith('#staff=')&&D.accountRole!=='viewer');return;}
   if(!D.caps.canEdit){app.innerHTML='<div class="profile cv-msg"><h1>'+T('title')+'</h1></div>';return;}
   if(D.account&&!D.sync.ready){app.innerHTML='<section class="sec join"><h1>Could not load branch</h1><a class="lnk" href="/?account=1">Back to sign in</a></section>';return;}
   if(!D.connected()){app.innerHTML=joinHtml();return;}
@@ -4376,6 +4376,7 @@ app.addEventListener('click',async e=>{
    case 'cmp':{const i=cmpSel.indexOf(id);if(i>=0)cmpSel.splice(i,1);else{cmpSel.push(id);if(cmpSel.length>2)cmpSel.shift();}render();break;}
     case 'hs-clear':Object.assign(historyFilter,{mode:'all',person:'',month:'',day:'',start:'',end:''});render();break;
    case 'cmpclear':cmpSel=[];render();break;
+    case 'openstaff':route.hash='staff='+id;break;
     case 'open':route.hash=id;break;
    case 'back':route.hash='';render();break;
    case 'qr':if(!canEditSnap(D.S.snaps.find(x=>x.id===id)))break;resultId=id;render();break;
