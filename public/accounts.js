@@ -12,6 +12,7 @@
     roster_already_linked:'That Native staff name is already linked to another account.',
     invalid_roster:'Select an existing Native staff name and give this account Native access.',
     invalid_position:'Choose a position from the list.',
+    invalid_username:'Use 3–32 letters, numbers, dots, dashes or underscores.',
     invalid_user:'Enter a display name and a username of 3–32 letters, numbers, dots, dashes or underscores.',
     username_taken:'That username already exists.',
     user_archived:'That username belongs to a deleted account. Restore it first.',
@@ -153,9 +154,10 @@
       const linkedNames=[...model.users,...archived];
       const unlinked=filter==='fundamental'?[]:nativeNames.filter(name=>!linkedNames.some(user=>user.nativeName===name));
       const rowAction=(user,key,label)=>'<button class="chip" type="button" data-user="'+escape(user.username)+'" data-action="'+key+'" aria-label="'+label+' '+escape(user.username)+'">'+label+'</button>';
-      const ownerRow=model.owner?'<tr><th scope="row">'+escape(model.owner.username)+'</th><td data-label="Name">'+escape(model.owner.name)+'</td>'+
-        '<td data-label="Position">'+escape(model.owner.position)+'</td><td data-label="Branch access">Admin · All branches</td>'+
-        '<td data-label="Status"><span class="user-state" data-active="true">Active</span></td><td></td></tr>':'';
+      const ownerRow=model.owner?'<tr><th scope="row">'+escape(model.owner.loginUsername||model.owner.username)+'</th><td data-label="Name">'+escape(model.owner.name)+'</td>'+
+        '<td data-label="Position">'+escape(model.owner.position)+'</td><td data-label="Branch access"><div class="user-access"><strong>(Admin)</strong><span>All branches</span></div></td>'+
+        '<td data-label="Status"><span class="user-state" data-active="true">Active</span></td>'+
+        '<td><div class="acts"><button class="chip" id="edit-owner" type="button" aria-label="Edit your username">Edit</button></div></td></tr>':'';
       const rows=ownerRow+visible.map(user=>{
         const state=user.disabled?'Disabled':user.mustChange?'Password change pending':user.active?'Active':'Setup pending';
         const access=Object.entries(branches).filter(([key])=>user.roles[key])
@@ -173,10 +175,11 @@
         (visibleArchived.length?'<details><summary>Deleted accounts ('+visibleArchived.length+')</summary>'+visibleArchived.map(user=>
           '<div class="acts"><span>'+escape(user.name)+' · '+escape(user.username)+'</span><button class="btn ghost" type="button" data-restore-user="'+escape(user.username)+'">Restore</button></div>').join('')+'</details>':'');
       const editor=$('account-editor');
-      editor.hidden=!selected&&!existingName&&action!=='new';
+      editor.hidden=!selected&&!existingName&&action!=='new'&&action!=='owner';
       const branchFilter=$('users-branch');
       if(branchFilter)branchFilter.onchange=()=>{filter=branchFilter.value;select(null);$('users-branch').focus();};
       $('add-user').onclick=()=>select(null,'','new');
+      if($('edit-owner'))$('edit-owner').onclick=()=>select(null,'','owner');
       for(const button of $('accounts-list').querySelectorAll('[data-user]'))button.onclick=()=>{
         const user=model.users.find(row=>row.username===button.dataset.user);
         if(button.dataset.action==='delete')removeUser(user,button);
@@ -193,6 +196,25 @@
         }catch(err){showError(err);button.disabled=false;}
       };
       if(editor.hidden){editor.innerHTML='';return;}
+      if(action==='owner'){
+        editor.innerHTML='<h2>Edit your username</h2><form id="edit-owner-form">'+
+          '<div class="f"><label class="lbl" for="owner-username">Username</label><input id="owner-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" required value="'+escape(model.owner.loginUsername||model.owner.username)+'"></div>'+
+          '<div class="f"><label class="lbl" for="owner-current-password">Current password</label><input id="owner-current-password" name="current" type="password" autocomplete="current-password" required></div>'+
+          '<div class="acts"><button class="btn" type="submit">Save username</button><button class="btn ghost" id="cancel-owner" type="button">Cancel</button></div>'+
+          '<p id="owner-edit-status" class="err" role="status"></p></form>';
+        $('owner-username').focus();
+        $('cancel-owner').onclick=()=>{select(null);$('edit-owner').focus();};
+        onSubmit('edit-owner-form',async data=>{
+          $('owner-edit-status').textContent='';
+          if(!validUsername(usernameOf(data.get('username'))))throw new Error('invalid_username');
+          const result=await request('change-owner-username',Object.fromEntries(data));
+          model.owner.loginUsername=result.loginUsername;
+          select(null);
+          $('edit-owner').focus();
+          $('account-error').textContent='Username saved. Use '+result.loginUsername+' the next time you sign in.';
+        },e=>{$('owner-edit-status').textContent=e.message==='invalid_login'?'Check your current password.':error(e);});
+        return;
+      }
       editor.innerHTML='<h2>'+(selected?'Edit '+escape(selected.username):'New user')+'</h2><form id="edit-user">'+
         '<div class="f"><label class="lbl" for="edit-username">Username</label><input id="edit-username" name="username" required minlength="3" maxlength="32" autocapitalize="none" value="'+escape(selected?.username)+'"'+(selected?' readonly':'')+'></div>'+
         '<div class="f"><label class="lbl" for="edit-name">Display name</label><input id="edit-name" name="name" maxlength="80" required value="'+escape(selected?.name)+'"></div>'+

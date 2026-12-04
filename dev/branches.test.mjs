@@ -367,7 +367,36 @@ test('Native and Fundamental authenticate, store and share profiles separately',
   assert.equal((await accounts('recover-admin',{recovery:'incorrect',password:'Ab34Cd'})).status,401);
   assert.equal((await accounts('recover-admin',{recovery,password:'Ab34Cd'})).status,200);
   assert.equal((await accounts('users',{},changedOwner.cookie)).status,401);
-  assert.equal((await accounts('login',{username:'admin',password:'Ab34Cd'})).status,200);
+  const recoveredOwner=await accounts('login',{username:'admin',password:'Ab34Cd'});
+  assert.equal(recoveredOwner.status,200);
+  const renameOwner=(username,current='Ab34Cd',cookie=recoveredOwner.cookie)=>
+    accounts('change-owner-username',{username,current},cookie);
+  assert.equal((await renameOwner('wat.office','Ab34Cd','')).status,401);
+  const regularStaff=await accounts('login',{username:'staff.test',password});
+  assert.equal(regularStaff.status,200);
+  assert.equal((await renameOwner('wat.office','Ab34Cd',regularStaff.cookie)).status,403);
+  assert.equal((await renameOwner('a')).status,400);
+  assert.equal((await renameOwner('wat.office','Wrong password')).status,401);
+  assert.equal((await renameOwner('staff.test')).status,409);
+  assert.equal((await renameOwner('Wat.Office')).data.loginUsername,'wat.office');
+  const renamedStatus=(await accounts('status',{},recoveredOwner.cookie)).data.user;
+  assert.equal(renamedStatus.username,'admin');
+  assert.equal(renamedStatus.loginUsername,'wat.office');
+  assert.equal(renamedStatus.admin,true);
+  assert.equal((await accounts('users',{},recoveredOwner.cookie)).data.owner.loginUsername,'wat.office');
+  assert.equal((await accounts('save-user',{username:'wat.office',name:'Test Staff',roles:{native:'barista'}},recoveredOwner.cookie)).status,409);
+  assert.equal((await accounts('login',{username:'admin',password:'Ab34Cd'})).status,401);
+  const renamedLogin=await accounts('login',{username:'wat.office',password:'Ab34Cd'});
+  assert.equal(renamedLogin.status,200);
+  assert.equal(renamedLogin.data.user.username,'admin');
+  assert.equal((await request('rpc/drip_pull',{p_account:true},renamedLogin.cookie)).status,200);
+  assert.equal((await request('fundamental/rpc/drip_pull',{p_account:true},renamedLogin.cookie)).status,200);
+  assert.equal((await accounts('recover-admin',{recovery,password:'Other test password'})).status,200);
+  const renamedRecovery=await accounts('login',{username:'wat.office',password:'Other test password'});
+  assert.equal(renamedRecovery.status,200);
+  assert.equal((await renameOwner('admin','Other test password',renamedRecovery.cookie)).status,200);
+  assert.equal((await accounts('login',{username:'wat.office',password:'Other test password'})).status,401);
+  assert.equal((await accounts('login',{username:'admin',password:'Other test password'})).status,200);
 
   const pack = async (obj, kind) => {
     const bytes = new TextEncoder().encode(JSON.stringify(obj));

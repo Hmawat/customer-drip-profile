@@ -35,6 +35,7 @@ async function schema(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_accounts(username TEXT PRIMARY KEY, name TEXT NOT NULL, roles TEXT NOT NULL, password TEXT, invite_hash TEXT, invite_until INTEGER, disabled INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_sessions(token_hash TEXT PRIMARY KEY, username TEXT NOT NULL, expires INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_profiles(username TEXT PRIMARY KEY, position TEXT NOT NULL DEFAULT '', native_name TEXT UNIQUE, must_change INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_owner_login(id INTEGER PRIMARY KEY CHECK(id=1), username TEXT NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_access(key TEXT PRIMARY KEY, value INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_login_limits(ip TEXT PRIMARY KEY, start INTEGER NOT NULL, attempts INTEGER NOT NULL)"),
   ]);
@@ -63,6 +64,9 @@ function publicUser(row) {
 
 const OWNER_PROFILE = {name:'Wat', position:'Cluster Beverage Manager'};
 const owner = () => publicUser({username:'admin', ...OWNER_PROFILE, roles:'{"native":"manager","fundamental":"manager"}'});
+// The sign-in name is separate from the immutable account key used for permissions and recipes.
+const OWNER_LOGIN = "COALESCE((SELECT username FROM staff_owner_login WHERE id=1),'admin')";
+const ownerLogin = async env => (await env.DB.prepare('SELECT '+OWNER_LOGIN+' AS username').first()).username;
 const sessionKey = (env, token) => sha(env.ACCOUNT_OWNER_PASSWORD_HASH + ':' + token);
 
 export async function accountUser(env, req) {
@@ -118,21 +122,25 @@ async function throttle(env, req, key, max) {
   if(limit.attempts>max)fail('retry_later',429);
 }
 
-async function issueSession(env, user, expectedPassword) {
+async function issueSession(env, user, expectedPassword, loginUsername = null) {
   const token=random(32), now=Date.now();
   const password=expectedPassword??null;
   const result=await env.DB.prepare(`INSERT INTO staff_sessions(token_hash,username,expires)
     SELECT ?,?,? WHERE ((? IS NULL AND NOT EXISTS (SELECT 1 FROM staff_accounts WHERE username=?))
-    OR EXISTS(SELECT 1 FROM staff_accounts WHERE username=? AND password=? AND disabled=0))`)
-    .bind(await sessionKey(env,token),user.username,now+SESSION_SECONDS*1000,password,user.username,user.username,password).run();
+    OR EXISTS(SELECT 1 FROM staff_accounts WHERE username=? AND password=? AND disabled=0))
+    AND (? IS NULL OR ?=${OWNER_LOGIN})`)
+    .bind(await sessionKey(env,token),user.username,now+SESSION_SECONDS*1000,password,user.username,user.username,password,loginUsername,loginUsername).run();
   if(!result.meta.changes)fail('invalid_login',401);
   return json({user},token);
 }
 
 async function login(env, req, body) {
-  const username=usernameOf(body.username), password=body.password;
-  if(!USERNAME.test(username)||typeof password!=='string'||password.length<6||password.length>128)fail('invalid_login',401);
+  const loginUsername=usernameOf(body.username), password=body.password;
+  if(!USERNAME.test(loginUsername)||typeof password!=='string'||password.length<6||password.length>128)fail('invalid_login',401);
   await throttle(env,req,'ip:'+(req.headers.get('CF-Connecting-IP')||'local'),40);
+  const admin=loginUsername===await ownerLogin(env);
+  if(!admin&&loginUsername==='admin')fail('invalid_login',401);
+  const username=admin?'admin':loginUsername;
   await throttle(env,req,'user:'+username,10);
   const row=await accountRow(env,username);
   if(!await verifyPassword(env,username,password,row))fail('invalid_login',401);
@@ -140,7 +148,7 @@ async function login(env, req, body) {
     env.DB.prepare('DELETE FROM staff_sessions WHERE expires<=?').bind(Date.now()),
     env.DB.prepare('DELETE FROM staff_login_limits WHERE ip=? OR start<=?').bind('user:'+username,Date.now()-15*60*1000),
   ]);
-  return issueSession(env,username==='admin'?owner():publicUser(row),row?.password);
+  return issueSession(env,admin?{...owner(),loginUsername}:publicUser(row),row?.password,admin?loginUsername:null);
 }
 
 async function changePassword(env, req, user, body, recovery = false) {
@@ -168,7 +176,25 @@ async function changePassword(env, req, user, body, recovery = false) {
   ]);
   if(!results[0].meta.changes)fail('invalid_login',401);
   if(recovery)return json({},'');
-  return issueSession(env,{...user,mustChange:false},hash);
+  return issueSession(env,{...user,...(admin?{loginUsername:await ownerLogin(env)}:{}),mustChange:false},hash);
+}
+
+async function changeOwnerUsername(env, req, body) {
+  const username=usernameOf(body.username);
+  if(!USERNAME.test(username))fail('invalid_username');
+  await throttle(env,req,'owner-username',10);
+  const row=await accountRow(env,'admin');
+  if(!await verifyPassword(env,'admin',body.current,row))fail('invalid_login',401);
+  const result=await env.DB.prepare(`INSERT INTO staff_owner_login(id,username)
+    SELECT 1,? WHERE NOT EXISTS(SELECT 1 FROM staff_accounts WHERE username=? AND username<>'admin')
+    AND EXISTS(SELECT 1 FROM staff_sessions WHERE token_hash=? AND username='admin' AND expires>?)
+    ON CONFLICT(id) DO UPDATE SET username=excluded.username`)
+    .bind(username,username,await sessionKey(env,tokenOf(req)),Date.now()).run();
+  if(!result.meta.changes){
+    if(await env.DB.prepare("SELECT 1 FROM staff_accounts WHERE username=? AND username<>'admin'").bind(username).first())fail('username_taken',409);
+    fail('account_required',401);
+  }
+  return json({loginUsername:username});
 }
 
 async function activate(env, body) {
@@ -190,6 +216,7 @@ async function saveUser(env, body, readRoster) {
   const username=usernameOf(body.username);
   const name=typeof body.name==='string'?body.name.trim():'';
   if(!USERNAME.test(username)||username==='admin'||!name||name.length>80)fail('invalid_user');
+  if(username===await ownerLogin(env))fail('username_taken',409);
   const roles=Object.fromEntries(BRANCHES.filter(branch=>ROLES.has(body.roles?.[branch])).map(branch=>[branch,body.roles[branch]]));
   const disabled=body.disabled===true?1:0;
   if(!disabled&&!Object.keys(roles).length)fail('choose_role');
@@ -209,11 +236,11 @@ async function saveUser(env, body, readRoster) {
   const authChanged=!!(password||token||disabled);
   const statements=[
     env.DB.prepare(`INSERT INTO staff_accounts(username,name,roles,disabled,password,invite_hash,invite_until)
-      VALUES (?,?,?,?,?,?,?) ON CONFLICT(username) DO UPDATE SET name=excluded.name,roles=excluded.roles,disabled=excluded.disabled,
+      SELECT ?,?,?,?,?,?,? WHERE ?<>${OWNER_LOGIN} ON CONFLICT(username) DO UPDATE SET name=excluded.name,roles=excluded.roles,disabled=excluded.disabled,
       password=CASE WHEN ? THEN excluded.password ELSE password END,
       invite_hash=CASE WHEN ? THEN excluded.invite_hash ELSE invite_hash END,
       invite_until=CASE WHEN ? THEN excluded.invite_until ELSE invite_until END WHERE staff_accounts.disabled<>?`)
-      .bind(username,name,JSON.stringify(roles),disabled,password,token?await sha(token):null,token?Date.now()+INVITE_MS:null,
+      .bind(username,name,JSON.stringify(roles),disabled,password,token?await sha(token):null,token?Date.now()+INVITE_MS:null,username,
         password||token?1:0,authChanged?1:0,authChanged?1:0,ARCHIVED),
     env.DB.prepare(`INSERT INTO staff_profiles(username,position,native_name,must_change) SELECT ?,?,?,?
       WHERE EXISTS(SELECT 1 FROM staff_accounts WHERE username=? AND disabled<>?)
@@ -224,7 +251,10 @@ async function saveUser(env, body, readRoster) {
   if(authChanged)statements.push(env.DB.prepare('DELETE FROM staff_sessions WHERE username=?').bind(username));
   try{
     const [saved]=await env.DB.batch(statements);
-    if(!saved.meta.changes)fail('user_archived',409);
+    if(!saved.meta.changes){
+      if(username===await ownerLogin(env))fail('username_taken',409);
+      fail('user_archived',409);
+    }
   }
   catch(e){if(String(e).includes('staff_profiles.native_name'))fail('roster_already_linked',409);throw e;}
   return json({username,token});
@@ -283,6 +313,7 @@ export async function accountEndpoint(env, req, action, body, readRoster) {
   }
   if (action === 'status') {
     const user=await accountUser(env, req);
+    if(user?.admin)user.loginUsername=await ownerLogin(env);
     return json({user, ...(user?{ownerName:OWNER_PROFILE.name}:{}), enforced:await accountOnly(env)});
   }
   if (action === 'logout') {
@@ -294,6 +325,7 @@ export async function accountEndpoint(env, req, action, body, readRoster) {
   if (!user) fail('account_required', 401);
   if(action==='change-password')return await changePassword(env,req,user,body);
   if (!user.admin) fail('not_allowed', 403);
+  if (action === 'change-owner-username') return await changeOwnerUsername(env, req, body);
   if (action === 'save-user') return await saveUser(env, body, readRoster);
   if (action === 'reset-user-password') return await resetUserPassword(env,body);
   if (action === 'delete-user') return await archiveUser(env,body);
@@ -303,7 +335,7 @@ export async function accountEndpoint(env, req, action, body, readRoster) {
       FROM staff_accounts a LEFT JOIN staff_profiles p ON p.username=a.username WHERE a.username!='admin' ORDER BY a.username`).all();
     const users=rows.results.filter(row=>row.disabled!==ARCHIVED);
     const archived=rows.results.filter(row=>row.disabled===ARCHIVED).map(publicUser);
-    return json({positions:POSITIONS,owner:user,archived,users:users.map(row=>({...publicUser(row),disabled:!!row.disabled,active:!!row.active})), roster:await readRoster(), enforced:await accountOnly(env)});
+    return json({positions:POSITIONS,owner:{...user,loginUsername:await ownerLogin(env)},archived,users:users.map(row=>({...publicUser(row),disabled:!!row.disabled,active:!!row.active})), roster:await readRoster(), enforced:await accountOnly(env)});
   }
   if (action === 'mode') {
     if (typeof body.enforced !== 'boolean') fail('invalid_mode');
