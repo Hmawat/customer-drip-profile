@@ -61,7 +61,8 @@ function publicUser(row) {
     position:row.position||'',nativeName:row.native_name||'',mustChange:!!row.must_change};
 }
 
-const owner = () => publicUser({username:'admin', name:'Admin', roles:'{"native":"manager","fundamental":"manager"}'});
+const OWNER_PROFILE = {name:'Wat', position:'Cluster Beverage Manager'};
+const owner = () => publicUser({username:'admin', ...OWNER_PROFILE, roles:'{"native":"manager","fundamental":"manager"}'});
 const sessionKey = (env, token) => sha(env.ACCOUNT_OWNER_PASSWORD_HASH + ':' + token);
 
 export async function accountUser(env, req) {
@@ -156,8 +157,8 @@ async function changePassword(env, req, user, body, recovery = false) {
   const hash=await passwordHash(body.password,random(16));
   const activeToken=recovery?null:await sessionKey(env,tokenOf(req));
   const statement=admin&&!row
-    ? env.DB.prepare("INSERT OR IGNORE INTO staff_accounts(username,name,roles,password) SELECT 'admin','Admin','{}',? WHERE ? IS NULL OR EXISTS(SELECT 1 FROM staff_sessions WHERE token_hash=? AND expires>?)")
-      .bind(hash,activeToken,activeToken,Date.now())
+    ? env.DB.prepare("INSERT OR IGNORE INTO staff_accounts(username,name,roles,password) SELECT 'admin',?,'{}',? WHERE ? IS NULL OR EXISTS(SELECT 1 FROM staff_sessions WHERE token_hash=? AND expires>?)")
+      .bind(OWNER_PROFILE.name,hash,activeToken,activeToken,Date.now())
     : env.DB.prepare('UPDATE staff_accounts SET password=?,invite_hash=NULL,invite_until=NULL WHERE username=? AND password=? AND disabled=0 AND (? IS NULL OR EXISTS(SELECT 1 FROM staff_sessions WHERE token_hash=? AND expires>?))')
       .bind(hash,user.username,row?.password,activeToken,activeToken,Date.now());
   const results=await env.DB.batch([
@@ -280,7 +281,10 @@ export async function accountEndpoint(env, req, action, body, readRoster) {
       await sha(body.recovery)!==env.ACCOUNT_OWNER_RECOVERY_HASH)fail('invalid_recovery',401);
     return changePassword(env,req,owner(),body,true);
   }
-  if (action === 'status') return json({user:await accountUser(env, req), enforced:await accountOnly(env)});
+  if (action === 'status') {
+    const user=await accountUser(env, req);
+    return json({user, ...(user?{ownerName:OWNER_PROFILE.name}:{}), enforced:await accountOnly(env)});
+  }
   if (action === 'logout') {
     const token = tokenOf(req);
     if (token) await env.DB.prepare('DELETE FROM staff_sessions WHERE token_hash=?').bind(await sessionKey(env, token)).run();
@@ -299,7 +303,7 @@ export async function accountEndpoint(env, req, action, body, readRoster) {
       FROM staff_accounts a LEFT JOIN staff_profiles p ON p.username=a.username WHERE a.username!='admin' ORDER BY a.username`).all();
     const users=rows.results.filter(row=>row.disabled!==ARCHIVED);
     const archived=rows.results.filter(row=>row.disabled===ARCHIVED).map(publicUser);
-    return json({positions:POSITIONS,archived,users:users.map(row=>({...publicUser(row),disabled:!!row.disabled,active:!!row.active})), roster:await readRoster(), enforced:await accountOnly(env)});
+    return json({positions:POSITIONS,owner:user,archived,users:users.map(row=>({...publicUser(row),disabled:!!row.disabled,active:!!row.active})), roster:await readRoster(), enforced:await accountOnly(env)});
   }
   if (action === 'mode') {
     if (typeof body.enforced !== 'boolean') fail('invalid_mode');

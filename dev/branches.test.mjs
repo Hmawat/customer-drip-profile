@@ -184,6 +184,13 @@ test('Native and Fundamental authenticate, store and share profiles separately',
   const owner = await accounts('login', { username: 'admin', password: ownerPassword });
   assert.equal(owner.status, 200);
   assert.equal(owner.data.user.admin, true);
+  assert.equal(owner.data.user.username, 'admin');
+  assert.equal(owner.data.user.name, 'Wat');
+  assert.equal(owner.data.user.position, 'Cluster Beverage Manager');
+  const ownerStatus=await accounts('status',{},owner.cookie);
+  assert.deepEqual(ownerStatus.data.user,owner.data.user);
+  assert.equal(ownerStatus.data.ownerName,'Wat');
+  assert.equal((await accounts('status',{})).data.ownerName,undefined);
   const duration=(branch,minutes,cookie)=>request(branch+'rpc/drip_set_plate_duration',{p_minutes:minutes},cookie);
   assert.equal((await duration('',0,owner.cookie)).status,400);
   assert.equal((await duration('',12,owner.cookie)).status,200);
@@ -262,6 +269,9 @@ test('Native and Fundamental authenticate, store and share profiles separately',
   assert.equal((await accounts('activate', { token: invitation.data.token, password })).status, 400);
   const member = await accounts('login', { username:'staff.test', password });
   assert.deepEqual(member.data.user.roles, {native:'barista'});
+  assert.equal((await accounts('status',{},member.cookie)).data.ownerName,'Wat');
+  assert.equal((await accounts('users',{},member.cookie)).status,403);
+  assert.deepEqual((await accounts('users',{},owner.cookie)).data.owner,owner.data.user);
   assert.equal((await createPlate('',member.cookie)).status,403);
   assert.equal((await duration('',15,member.cookie)).status,403);
   const memberPlates=await request('rpc/drip_list_plates',{p_account:true},member.cookie);

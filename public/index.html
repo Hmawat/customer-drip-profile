@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-o+9PX5UckjoZPetFS8b4bLxMnypNVSh85B+qjX3DAtc=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-3aXjOHBJiow2lg8EwBAMdBFZ8ajDQ46KuCNjMLycsTY=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-o+9PX5UckjoZPetFS8b4bLxMnypNVSh85B+qjX3DAtc=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-L09GUgZoxBLbsT+sQvP5wGCxJ1fa8GKcWZHPbEi3zuA=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -3703,7 +3703,7 @@ D.downloadJpeg=async(s,toast,showImage)=>{
 })();
 
 </script>
-<script src="/accounts.js?v=5"></script>
+<script src="/accounts.js?v=6"></script>
 <script src="/plates.js?v=13"></script>
 <script>/* Barista flow, Add Coffee, Admin Settings and customer view */
 (function(){
@@ -3827,7 +3827,7 @@ const staffNav=()=>{
   const switcher=allowed.length>1?'<nav class="branch-switch" aria-label="Switch branch">'+allowed.map(branch=>
     branch===current?'<span aria-current="page"><small>Current branch</small><strong>'+branches[branch]+'</strong></span>':
       '<a href="'+urls[branch]+'"><small>Switch branch</small><strong>'+branches[branch]+' <span aria-hidden="true">→</span></strong></a>').join('')+'</nav>':'';
-  return switcher+'<div class="acts account-nav"><span class="lbl">'+branches[current]+' · '+esc(D.account.name)+'</span>'+
+  return switcher+'<div class="acts account-nav"><span class="lbl">'+branches[current]+' · '+esc(D.account.name)+(D.account.position?' · '+esc(D.account.position):'')+'</span>'+
     (D.account.admin?'<a class="lnk" href="/?account=1&users=1">Users</a>':'')+
     '<button class="btn ghost" data-act="accountout">Sign out</button></div>';
 };
@@ -3864,7 +3864,7 @@ const viewBeans=()=>{
   const pl=visPresets(groups),ap=pl.find(x=>x.id===activePreset),presetRow='<section class="sec preset-row"><div class="pr-head"><h2>'+T('pr.list.h')+'</h2>'+(groups?'':scopeBtns('pr'))+'<button class="btn" data-act="prnew">+ '+T('pr.new')+'</button></div>'+
    (groups?presetOwnerButtons(groups):'')+
    (pl.length?'<div class="chips"><button class="chip" data-act="prpick" data-p="" aria-pressed="'+!ap+'">'+T('pr.none')+'</button>'+pl.map(x=>'<button class="chip" data-act="prpick" data-p="'+esc(x.id)+'" aria-pressed="'+(x.id===activePreset)+'">'+esc(x.name)+'</button>').join('')+'</div>'+
-   (ap?'<p class="pr-sum">'+esc(D.dName(ap.dripper))+' · '+esc(ap.recipe.dose)+' g · 1:'+esc(ap.recipe.ratio)+' · '+esc(ap.recipe.temp)+'°C · '+(ap.recipe.pours.length+1)+' '+T('pr.pours')+(ap.owner?' · '+esc(ap.owner):'')+''+'</p>':'')+'<p class="cap">'+T('pr.help')+'</p>':'<p class="cap">'+T(groups&&presetOwner?'pr.owner.empty':presets().length?'pr.emptymine':'pr.empty')+'</p>')+prManage(groups?pl:presets())+'</section>';
+   (ap?'<p class="pr-sum">'+esc(D.dName(ap.dripper))+' · '+esc(ap.recipe.dose)+' g · 1:'+esc(ap.recipe.ratio)+' · '+esc(ap.recipe.temp)+'°C · '+(ap.recipe.pours.length+1)+' '+T('pr.pours')+(presetOwnerName(ap)?' · '+esc(presetOwnerName(ap)):'')+''+'</p>':'')+'<p class="cap">'+T('pr.help')+'</p>':'<p class="cap">'+T(groups&&presetOwner?'pr.owner.empty':presets().length?'pr.emptymine':'pr.empty')+'</p>')+prManage(groups?pl:presets())+'</section>';
   const wb=W&&!W.presetEdit?(bean(W.beanId)||W.beanSnap):null,resume=wb?'<button class="resume" data-act="tab" data-t="recipe"><span><b>'+T(W.editId?'rs.resume.edit':'rs.resume')+'</b>'+esc(wb.name)+(W.customer?' · '+esc(W.customer):'')+'</span><span aria-hidden="true">›</span></button>':'';
   const nOos=BEANS.filter(b=>b.oos).length;
   const float=selMode?'<div class="pk-float" id="pk-float"><b>'+esc(D.T('pk.count').replace('{n}',myPicks().length))+'</b><button class="lnk" data-act="pkclear">'+T('pk.clear')+'</button><button class="btn" data-act="pkdone">'+T('pk.done')+'</button></div>':'';
@@ -3995,9 +3995,12 @@ const historyDay=value=>{
   const parts=Object.fromEntries(historyDateKey.formatToParts(date).map(({type,value})=>[type,value]));
   return parts.year+'-'+parts.month+'-'+parts.day;
 };
+const recordedName=(username,name)=>username==='admin'&&D.ownerName?D.ownerName:name;
+const historyBarista=s=>recordedName(s.ownerUsername,s.barista)||'';
+const presetOwnerName=p=>recordedName(p.ownerUsername,p.owner);
 const historyFilter={mode:'all',person:'',month:'',day:'',start:'',end:''};
 const filterHistory=(snaps,filter)=>snaps.filter(s=>{
-  if(filter.person&&(s.barista||'')!==filter.person)return false;
+  if(filter.person&&historyBarista(s)!==filter.person)return false;
   if(filter.mode==='month'&&filter.month)return historyDay(s.createdAt).startsWith(filter.month+'-');
   if(filter.mode==='day'&&filter.day)return historyDay(s.createdAt)===filter.day;
   if(filter.mode==='range'&&(filter.start||filter.end)){
@@ -4009,7 +4012,7 @@ const filterHistory=(snaps,filter)=>snaps.filter(s=>{
 const historyFiltersHtml=snaps=>{
   const f=historyFilter;
   const months=[...new Set(snaps.map(s=>historyDay(s.createdAt).slice(0,7)).filter(Boolean))].sort().reverse();
-  const people=[...new Set(snaps.map(s=>s.barista).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
+  const people=[...new Set(snaps.map(historyBarista).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
   const opt=(values,selected)=>values.map(([value,label])=>'<option value="'+esc(value)+'"'+(value===selected?' selected':'')+'>'+esc(label)+'</option>').join('');
   const select=(key,label,values)=>'<div class="f"><label class="lbl" for="hs-'+key+'">'+label+'</label><select id="hs-'+key+'" data-hs-filter="'+key+'">'+opt(values,f[key])+'</select></div>';
   const date=(key,label)=>'<div class="f"><label class="lbl" for="hs-'+key+'">'+label+'</label><input id="hs-'+key+'" data-hs-filter="'+key+'" type="date" value="'+esc(f[key])+'"></div>';
@@ -4026,7 +4029,7 @@ const viewHistory=()=>{
   const cell=(key,value)=>'<td role="cell" data-label="'+esc(T('hs.'+key))+'">'+esc(value)+'</td>';
   const rows=shown.map(s=>'<tr role="row">'+
     cell('time',historyDay(s.createdAt)?historyDateLabel.format(new Date(s.createdAt)):'-')+
-    cell('cust',s.customer||'-')+cell('bean',s.bean.name)+cell('dripper',D.dName(s.dripper))+cell('barista',s.barista||'-')+'<td role="cell"><div class="acts"><button class="chip" data-act="openstaff" data-id="'+s.id+'">'+T('hs.view')+'</button>'+(canEditSnap(s)?'<button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button>':'')+'<button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
+    cell('cust',s.customer||'-')+cell('bean',s.bean.name)+cell('dripper',D.dName(s.dripper))+cell('barista',historyBarista(s)||'-')+'<td role="cell"><div class="acts"><button class="chip" data-act="openstaff" data-id="'+s.id+'">'+T('hs.view')+'</button>'+(canEditSnap(s)?'<button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button>':'')+'<button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
     (D.caps.isOwner?'<button class="chip" data-act="del" data-id="'+s.id+'">'+T('hs.del')+'</button>':'')+'</div></td></tr>').join('');
   return '<div class="hs-head"><h2>'+T('hs.h')+' ('+shown.length+')</h2>'+scopeBtns('hs')+'</div>'+historyFiltersHtml(eligible)+cmpHtml()+
     (historyFilter.mode==='range'&&historyFilter.start&&historyFilter.end&&historyFilter.start>historyFilter.end?'<p class="err hs-empty" role="alert">The end date must be on or after the start date.</p>':
@@ -4100,7 +4103,7 @@ const viewSnap=s=>D.profileHtml(s);
 const viewCustomer=(id,staffView)=>{
   const s0=D.S.snaps.find(x=>x.id===id),s=s0&&!D.hasPhotos(s0)&&s0.bean?Object.assign({},s0,{photos:Object.assign({},photosOf(s0.bean.id),{pos:(D.S.photos[s0.bean.id]||{}).pos})}):s0;
   if(!s)return '<div class="profile cv-msg"><h1>'+T('cp.nf.h')+'</h1><p>'+T('cp.nf.p')+'</p>'+(D.caps.canEdit?'<button class="btn" data-act="back">'+T('cp.back')+'</button>':'')+'</div>';
-  return (D.caps.canEdit?'<div class="cv-back"><button class="cv-link" data-act="back">'+T('cp.back')+'</button></div>':'')+D.profileHtml(s,staffView);
+  return (D.caps.canEdit?'<div class="cv-back"><button class="cv-link" data-act="back">'+T('cp.back')+'</button></div>':'')+D.profileHtml(staffView?{...s,barista:historyBarista(s)}:s,staffView);
 };
 
 /* ---------- render + events ---------- */
@@ -4525,7 +4528,7 @@ const visPresets=(groups=null)=>{
 /* With staff accounts everyone edits only their own presets; only the admin edits all (the server enforces the same). */
 /* Every preset this person may change, with Edit and Delete, right on the Select Beans page (no coffee needed). */
 const prManage=(list)=>{const mine=list.filter(p=>canEditPreset(p));if(!mine.length)return '';
-  return '<details class="pr-manage"><summary>'+T('pr.manage')+' ('+mine.length+')</summary><ul>'+mine.map(p=>'<li><span><b>'+esc(p.name)+'</b><small>'+esc(D.dName(p.dripper))+' · '+esc(p.recipe&&p.recipe.dose)+' g'+(p.owner?' · '+esc(p.owner):'')+'</small></span>'+
+  return '<details class="pr-manage"><summary>'+T('pr.manage')+' ('+mine.length+')</summary><ul>'+mine.map(p=>'<li><span><b>'+esc(p.name)+'</b><small>'+esc(D.dName(p.dripper))+' · '+esc(p.recipe&&p.recipe.dose)+' g'+(presetOwnerName(p)?' · '+esc(presetOwnerName(p)):'')+'</small></span>'+
     '<span class="acts"><button class="btn ghost" data-act="predit" data-p="'+esc(p.id)+'">'+T('pr.editbtn')+'</button><button class="btn ghost danger" data-act="prdelq" data-p="'+esc(p.id)+'">'+T('pr.delbtn')+'</button></span></li>').join('')+'</ul></details>';};
 /* Saved recipes: staff may edit only their own (recipe, TDS / yield); the admin may edit all. Others are view-only. */
 const canEditSnap=s=>{if(!s)return false;if(D.account){if(D.account.admin)return true;return s.ownerUsername?s.ownerUsername===D.account.username:(s.barista||'')===D.account.name;}return true;};

@@ -117,7 +117,7 @@
   function openHome(user) {
     const allowed=Object.keys(branches).filter(branch=>user.roles[branch]);
     if(allowed.length===1 && !user.admin){location.replace(urls[allowed[0]]);return;}
-    pane('Branches','<div class="account-branches">'+allowed.map(branch=>'<a class="account-branch" href="'+urls[branch]+'">'+branches[branch]+'</a>').join('')+'</div>'+
+    pane('Branches','<p class="cap">'+escape(user.name)+(user.position?' · '+escape(user.position):'')+'</p><div class="account-branches">'+allowed.map(branch=>'<a class="account-branch" href="'+urls[branch]+'">'+branches[branch]+'</a>').join('')+'</div>'+
       (!allowed.length?'<p class="cap">Ask your admin to assign you a branch.</p>':'')+
       '<div class="acts">'+(user.admin?'<a class="btn" href="/?account=1&users=1">Users</a>':'')+
       '<button id="account-logout" class="btn ghost" type="button">Sign out</button></div>','account-home');
@@ -153,7 +153,10 @@
       const linkedNames=[...model.users,...archived];
       const unlinked=filter==='fundamental'?[]:nativeNames.filter(name=>!linkedNames.some(user=>user.nativeName===name));
       const rowAction=(user,key,label)=>'<button class="chip" type="button" data-user="'+escape(user.username)+'" data-action="'+key+'" aria-label="'+label+' '+escape(user.username)+'">'+label+'</button>';
-      const rows=visible.map(user=>{
+      const ownerRow=model.owner?'<tr><th scope="row">'+escape(model.owner.username)+'</th><td data-label="Name">'+escape(model.owner.name)+'</td>'+
+        '<td data-label="Position">'+escape(model.owner.position)+'</td><td data-label="Branch access">Admin · All branches</td>'+
+        '<td data-label="Status"><span class="user-state" data-active="true">Active</span></td><td></td></tr>':'';
+      const rows=ownerRow+visible.map(user=>{
         const state=user.disabled?'Disabled':user.mustChange?'Password change pending':user.active?'Active':'Setup pending';
         const access=Object.entries(branches).filter(([key])=>user.roles[key])
           .map(([key,label])=>'<span>'+label+' · '+escape(roles[user.roles[key]])+'</span>').join('');
@@ -298,7 +301,7 @@
       openHome(status.user);return true;
     }
     if(query.get('open')==='1'&&status.user.roles[branch]){
-      D.account=status.user;D.accountRole=status.user.roles[branch];return false;
+      D.account=status.user;D.accountRole=status.user.roles[branch];D.ownerName=status.ownerName;return false;
     }
     openHome(status.user);
     return true;
