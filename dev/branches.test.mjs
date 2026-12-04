@@ -396,7 +396,19 @@ test('Native and Fundamental authenticate, store and share profiles separately',
   assert.equal(renamedRecovery.status,200);
   assert.equal((await renameOwner('admin','Other test password',renamedRecovery.cookie)).status,200);
   assert.equal((await accounts('login',{username:'wat.office',password:'Other test password'})).status,401);
-  assert.equal((await accounts('login',{username:'admin',password:'Other test password'})).status,200);
+  const ownerBack=await accounts('login',{username:'admin',password:'Other test password'});
+  assert.equal(ownerBack.status,200);
+  const reuseName=(username,reuseArchived)=>accounts('change-owner-username',
+    {username,current:'Other test password',reuseArchived},ownerBack.cookie);
+  assert.equal((await reuseName('staff.test',true)).status,409);
+  assert.equal((await accounts('delete-user',{username:'staff.test'},ownerBack.cookie)).status,200);
+  assert.equal((await reuseName('staff.test',false)).data.message,'username_archived');
+  assert.equal((await reuseName('staff.test',true)).data.loginUsername,'staff.test');
+  const adminOnReusedName=await accounts('login',{username:'staff.test',password:'Other test password'});
+  assert.equal(adminOnReusedName.data.user.username,'admin');
+  assert.equal((await accounts('login',{username:'staff.test',password})).status,401);
+  assert.equal((await accounts('restore-user',{username:'staff.test'},ownerBack.cookie)).status,409);
+  assert.equal((await accounts('users',{},ownerBack.cookie)).data.archived.some(u=>u.username==='staff.test'),true);
 
   const pack = async (obj, kind) => {
     const bytes = new TextEncoder().encode(JSON.stringify(obj));

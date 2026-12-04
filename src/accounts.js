@@ -186,12 +186,15 @@ async function changeOwnerUsername(env, req, body) {
   const row=await accountRow(env,'admin');
   if(!await verifyPassword(env,'admin',body.current,row))fail('invalid_login',401);
   const result=await env.DB.prepare(`INSERT INTO staff_owner_login(id,username)
-    SELECT 1,? WHERE NOT EXISTS(SELECT 1 FROM staff_accounts WHERE username=? AND username<>'admin')
+    SELECT 1,? WHERE NOT EXISTS(
+      SELECT 1 FROM staff_accounts WHERE username=? AND username<>'admin' AND (disabled<>? OR NOT ?)
+    )
     AND EXISTS(SELECT 1 FROM staff_sessions WHERE token_hash=? AND username='admin' AND expires>?)
     ON CONFLICT(id) DO UPDATE SET username=excluded.username`)
-    .bind(username,username,await sessionKey(env,tokenOf(req)),Date.now()).run();
+    .bind(username,username,ARCHIVED,body.reuseArchived===true?1:0,await sessionKey(env,tokenOf(req)),Date.now()).run();
   if(!result.meta.changes){
-    if(await env.DB.prepare("SELECT 1 FROM staff_accounts WHERE username=? AND username<>'admin'").bind(username).first())fail('username_taken',409);
+    const conflict=await env.DB.prepare("SELECT disabled FROM staff_accounts WHERE username=? AND username<>'admin'").bind(username).first();
+    if(conflict)fail(conflict.disabled===ARCHIVED?'username_archived':'username_taken',409);
     fail('account_required',401);
   }
   return json({loginUsername:username});
@@ -295,8 +298,12 @@ async function archiveUser(env, body) {
 
 async function restoreUser(env, body) {
   const username=staffUsername(body);
-  const result=await env.DB.prepare('UPDATE staff_accounts SET disabled=1 WHERE username=? AND disabled=?').bind(username,ARCHIVED).run();
-  if(!result.meta.changes)fail('user_not_found',404);
+  const result=await env.DB.prepare(`UPDATE staff_accounts SET disabled=1 WHERE username=? AND disabled=? AND username<>${OWNER_LOGIN}`)
+    .bind(username,ARCHIVED).run();
+  if(!result.meta.changes){
+    if(username===await ownerLogin(env))fail('username_taken',409);
+    fail('user_not_found',404);
+  }
   return json({username});
 }
 

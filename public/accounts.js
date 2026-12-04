@@ -15,6 +15,7 @@
     invalid_username:'Use 3–32 letters, numbers, dots, dashes or underscores.',
     invalid_user:'Enter a display name and a username of 3–32 letters, numbers, dots, dashes or underscores.',
     username_taken:'That username already exists.',
+    username_archived:'This username belongs to a deleted account. Choose Use for admin next to it under Deleted accounts.',
     user_archived:'That username belongs to a deleted account. Restore it first.',
     user_not_found:'This staff account could not be found.',
     choose_role:'Choose at least one branch permission or disable the account.',
@@ -173,7 +174,10 @@
         (rows?'<table class="users-table"><thead><tr><th scope="col">Username</th><th scope="col">Name</th><th scope="col">Position</th><th scope="col">Branch access</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="cap">No staff accounts in this view.</p>')+
         (unlinked.length?'<details><summary>Existing Native staff ('+unlinked.length+')</summary><div class="acts">'+unlinked.map(name=>'<button class="btn ghost" type="button" data-native-name="'+escape(name)+'">'+escape(name)+'</button>').join('')+'</div></details>':'')+
         (visibleArchived.length?'<details><summary>Deleted accounts ('+visibleArchived.length+')</summary>'+visibleArchived.map(user=>
-          '<div class="acts"><span>'+escape(user.name)+' · '+escape(user.username)+'</span><button class="btn ghost" type="button" data-restore-user="'+escape(user.username)+'">Restore</button></div>').join('')+'</details>':'');
+          '<div class="acts"><span>'+escape(user.name)+' · '+escape(user.username)+'</span>'+
+          (user.username===model.owner?.loginUsername?'<span class="user-state">Used by admin</span>':
+            '<button class="btn ghost" type="button" data-restore-user="'+escape(user.username)+'">Restore</button>'+
+            '<button class="btn ghost" type="button" data-reuse-user="'+escape(user.username)+'">Use for admin</button>')+'</div>').join('')+'</details>':'');
       const editor=$('account-editor');
       editor.hidden=!selected&&!existingName&&action!=='new'&&action!=='owner';
       const branchFilter=$('users-branch');
@@ -186,6 +190,7 @@
         else select(user,'',button.dataset.action);
       };
       for(const button of $('accounts-list').querySelectorAll('[data-native-name]'))button.onclick=()=>select(null,button.dataset.nativeName,'new');
+      for(const button of $('accounts-list').querySelectorAll('[data-reuse-user]'))button.onclick=()=>select(null,button.dataset.reuseUser,'owner');
       for(const button of $('accounts-list').querySelectorAll('[data-restore-user]'))button.onclick=async()=>{
         button.disabled=true;
         try{
@@ -197,17 +202,20 @@
       };
       if(editor.hidden){editor.innerHTML='';return;}
       if(action==='owner'){
-        editor.innerHTML='<h2>Edit your username</h2><form id="edit-owner-form">'+
-          '<div class="f"><label class="lbl" for="owner-username">Username</label><input id="owner-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" required value="'+escape(model.owner.loginUsername||model.owner.username)+'"></div>'+
+        const reuseArchived=!!existingName;
+        editor.innerHTML='<h2>Edit your username</h2>'+
+          (reuseArchived?'<p class="cap">Use this sign-in name for your admin account. The old account stays deleted and its recipes are kept.</p>':'')+
+          '<form id="edit-owner-form">'+
+          '<div class="f"><label class="lbl" for="owner-username">Username</label><input id="owner-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" required value="'+escape(existingName||model.owner.loginUsername||model.owner.username)+'"'+(reuseArchived?' readonly':'')+'></div>'+
           '<div class="f"><label class="lbl" for="owner-current-password">Current password</label><input id="owner-current-password" name="current" type="password" autocomplete="current-password" required></div>'+
           '<div class="acts"><button class="btn" type="submit">Save username</button><button class="btn ghost" id="cancel-owner" type="button">Cancel</button></div>'+
           '<p id="owner-edit-status" class="err" role="status"></p></form>';
-        $('owner-username').focus();
+        $(reuseArchived?'owner-current-password':'owner-username').focus();
         $('cancel-owner').onclick=()=>{select(null);$('edit-owner').focus();};
         onSubmit('edit-owner-form',async data=>{
           $('owner-edit-status').textContent='';
           if(!validUsername(usernameOf(data.get('username'))))throw new Error('invalid_username');
-          const result=await request('change-owner-username',Object.fromEntries(data));
+          const result=await request('change-owner-username',{...Object.fromEntries(data),reuseArchived});
           model.owner.loginUsername=result.loginUsername;
           select(null);
           $('edit-owner').focus();
