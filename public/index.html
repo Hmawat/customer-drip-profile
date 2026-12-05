@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-o+9PX5UckjoZPetFS8b4bLxMnypNVSh85B+qjX3DAtc=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-L09GUgZoxBLbsT+sQvP5wGCxJ1fa8GKcWZHPbEi3zuA=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eGAekpwboZ7zg0UUMHxceS7QRIaexT9PjO2276QBaXk=' 'sha256-tlRfBlxksvpguxc3D9s/6h7lgPKO1kwdMOX3837lUrY=' 'sha256-GpJKzotJpIFaMLqUF1djZJch5LTXHnrmWxDq+WDwy0g=' 'sha256-CQCczxxLxai929YJieFXmf5EqmoyfNi1pwRHB83XP5A=' 'sha256-/Zk7B1mjy8r5B3IiEW5AmiRlgs0DVa/vPIANF8aZn6o=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-E3gZgTvOEWZGU+0RLS0Ysrjx3w7kOvcJEYhimZdi6SE=' 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/; script-src-attr 'none'; worker-src blob:; frame-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><title>Customer Drip Profile</title>
 <link id="drip-manifest" rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg"><meta name="apple-mobile-web-app-title" content="Drip Profile"><script src="/route.js"></script><script>
 const route=window.DripRoute;
@@ -2983,6 +2983,7 @@ D.TXT=[
   ['rc.notes.h','Tasting Notes (SCA Flavor Wheel)'],['rc.notes.bean','Notes from this coffee'],['rc.notes.usebean','Use coffee notes'],['rc.notes.custom','Other notes'],['rc.notes.more','More flavor notes (beyond SCA wheel)'],['rc.notes.wheel','SCA Flavor Wheel'],['rc.msg','Note from the barista'],['rc.msgph','e.g. Clear floral aroma, then honey sweetness'],
   ['rc.save','Save recipe for customer'],['rc.show.h','Show to customer'],['rc.show.help','Choose what the customer sees on the QR page. Brew results stay private unless switched on.'],['rc.show.brew','Brew result (TDS, Yield, EXT)'],['rc.savehelp','Saved as a snapshot separate from the standard recipe, with a QR code for the customer.']]],
  ['Saved Recipes',[
+  ['rc.drip.type','Drip type'],['rc.drip.hot','Hot Drip'],['rc.drip.cold','Cold Drip'],['rc.drip.unset','Not specified'],
   ['hs.h','Saved recipes'],['hs.time','Time'],['hs.cust','Customer'],['hs.bean','Bean'],['hs.dripper','Dripper'],['hs.barista','Barista'],
   ['hs.view','View'],['hs.qr','QR'],['hs.del','Delete'],['hs.empty','No saved recipes yet.'],['hs.cmp','Compare'],['hs.cmp.h','Compare recipes'],['hs.cmp.pick','Pick one more saved recipe to compare.'],['hs.cmp.clear','Clear'],['hs.cmp.diff','Differences are highlighted.'],['hs.c.bean','Bean'],['hs.c.dripper','Dripper'],['hs.c.pours','Pours'],['hs.c.tds','TDS'],['hs.c.yield','Yield OUT'],['hs.c.ext','EXT']]],
  ['Recipe saved (QR screen)',[
@@ -3797,7 +3798,8 @@ const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.class
 const photosOf=id=>{const p=D.S.photos[id]||{};return {label:(p.label||[]).slice(0,1),farm:(p.farm||[]).slice(),origin:(p.origin||[]).slice()};};
 const beanImg=b=>{const p=D.S.photos[b.id]||{};return window.cardArt((p.label||[])[0]||(p.origin||[])[0]||'',b);};
 
-const workFromSnap=s=>({beanId:s.bean.id,beanSnap:clone(s.bean),dripper:s.dripper,customer:s.customer||'',barista:s.barista||'',recipe:clone(s.recipe),notes:(s.notes||[]).slice(),message:s.message||'',profile:clone(s.profile||{}),
+const DRIP_TYPES=new Map([['hot','rc.drip.hot'],['cold','rc.drip.cold']]);
+const workFromSnap=s=>({beanId:s.bean.id,beanSnap:clone(s.bean),dripper:s.dripper,dripType:s.dripType||'',customer:s.customer||'',barista:s.barista||'',recipe:clone(s.recipe),notes:(s.notes||[]).slice(),message:s.message||'',profile:clone(s.profile||{}),
   brew:Object.assign({tds:'',yield:'',ext:'',acidity:'',sweetness:'',body:''},clone(s.brew||{})),show:clone(s.show||{}),editId:s.id});
 const applyPreset=(w,p)=>{if(!w||!p)return;w.dripper=p.dripper||w.dripper;w.recipe=Object.assign(clone(p.recipe),{waterTds:(w.recipe&&w.recipe.waterTds)||p.recipe.waterTds||''});if(p.show)w.show=Object.assign({},w.show,clone(p.show));w.presetId=p.id;w._shares=null;};
 let activePreset='';try{activePreset=localStorage.getItem(dripStorageKey('dp-preset'))||'';}catch(e){}
@@ -3805,7 +3807,7 @@ const presets=()=>Array.isArray(D.S.presets)?D.S.presets:[];
 const newWork=(b,dr)=>{
   dr=dr||'v60';
   let me='';try{me=localStorage.getItem(dripStorageKey('dp-barista'))||'';}catch(e){}
-  return {beanId:b.id,dripper:dr,customer:'',barista:me,recipe:Object.assign(clone(STD[dr]),{waterTds:''}),notes:uniqNotes(b.flavors),message:'',profile:{},
+  return {beanId:b.id,dripper:dr,dripType:'',customer:'',barista:me,recipe:Object.assign(clone(STD[dr]),{waterTds:''}),notes:uniqNotes(b.flavors),message:'',profile:{},
     brew:{tds:'',yield:'',ext:'',acidity:'',sweetness:'',body:''},
     show:{dose:true,water:true,ratio:true,temp:true,grind:true,time:true,pours:true,wtds:true,brew:false}};
 };
@@ -3941,8 +3943,11 @@ const viewRecipe=()=>{if(W&&W.recipe)syncBloom(W.recipe);
   const presetBar='<section class="sec preset-sec"><h2>'+T('pr.h')+'</h2><div class="row"><div class="f"><label class="lbl" for="pr-sel">'+T('pr.apply')+'</label><select id="pr-sel"><option value="">'+T('pr.none')+'</option>'+pl.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===W.presetId?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></div></div>'+
    '<div class="acts" style="margin-top:10px"><button class="btn ghost" data-act="prsave">'+T('pr.save')+'</button>'+(cur?'<button class="btn ghost" data-act="prupdate">'+T('pr.update')+'</button><button class="btn ghost" data-act="prdel">'+T('pr.del')+'</button>':'')+'</div></section>';
   const drSec='<section class="sec"><h2>'+T('rc.dr.h')+'</h2><div class="drippers">'+DRIPPERS.map(d=>'<button class="dr" data-act="dripper" data-d="'+d.id+'" aria-pressed="'+(W.dripper===d.id)+'">'+esc(D.dName(d.id))+'</button>').join('')+'</div></section>';
+  const dripTypeField='<div class="f"><label class="lbl" for="drip-type">'+T('rc.drip.type')+'</label>'+
+    '<select id="drip-type" data-k="dripType"><option value="">'+T('rc.drip.unset')+'</option>'+
+    [...DRIP_TYPES].map(([value,label])=>'<option value="'+value+'"'+(W.dripType===value?' selected':'')+'>'+T(label)+'</option>').join('')+'</select></div>';
   const rcSec='<section class="sec"><h2>'+T('rc.h')+'</h2><div class="row">'+
-    field(T('rc.dose'),'recipe.dose',r.dose,'number',null,'dl-dose')+field(T('rc.ratio'),'recipe.ratio',r.ratio,'number')+
+    (W.presetEdit?'':dripTypeField)+field(T('rc.dose'),'recipe.dose',r.dose,'number',null,'dl-dose')+field(T('rc.ratio'),'recipe.ratio',r.ratio,'number')+
     field(T('rc.temp'),'recipe.temp',r.temp,'number')+field(T('rc.tds'),'recipe.waterTds',r.waterTds,'number')+
     grind+'<div class="f"><label class="lbl" for="f-recipe_time">'+T('rc.time')+'</label>'+timeCtl('recipe.time',r.time,T('rc.time'),'f-recipe_time')+'</div>'+
 '</div>'+
@@ -4029,11 +4034,13 @@ const viewHistory=()=>{
   const cell=(key,value)=>'<td role="cell" data-label="'+esc(T('hs.'+key))+'">'+esc(value)+'</td>';
   const rows=shown.map(s=>'<tr role="row">'+
     cell('time',historyDay(s.createdAt)?historyDateLabel.format(new Date(s.createdAt)):'-')+
-    cell('cust',s.customer||'-')+cell('bean',s.bean.name)+cell('dripper',D.dName(s.dripper))+cell('barista',historyBarista(s)||'-')+'<td role="cell"><div class="acts"><button class="chip" data-act="openstaff" data-id="'+s.id+'">'+T('hs.view')+'</button>'+(canEditSnap(s)?'<button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button>':'')+'<button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
+    cell('cust',s.customer||'-')+cell('bean',s.bean.name)+cell('dripper',D.dName(s.dripper))+
+    '<td role="cell" data-label="'+T('rc.drip.type')+'">'+(DRIP_TYPES.has(s.dripType)?T(DRIP_TYPES.get(s.dripType)):'—')+'</td>'+
+    cell('barista',historyBarista(s)||'-')+'<td role="cell"><div class="acts"><button class="chip" data-act="openstaff" data-id="'+s.id+'">'+T('hs.view')+'</button>'+(canEditSnap(s)?'<button class="chip" data-act="qr" data-id="'+s.id+'">'+T('hs.qr')+'</button><button class="chip" data-act="editsnap" data-id="'+s.id+'">'+T('hs.edit')+'</button><button class="chip" data-act="brewlater" data-id="'+s.id+'">'+T(s.brew&&(s.brew.tds||s.brew.yield)?'bl.edit':'bl.add')+'</button>':'')+'<button class="chip" data-act="cmp" data-id="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+T('hs.cmp')+'</button>'+
     (D.caps.isOwner?'<button class="chip" data-act="del" data-id="'+s.id+'">'+T('hs.del')+'</button>':'')+'</div></td></tr>').join('');
   return '<div class="hs-head"><h2>'+T('hs.h')+' ('+shown.length+')</h2>'+scopeBtns('hs')+'</div>'+historyFiltersHtml(eligible)+cmpHtml()+
     (historyFilter.mode==='range'&&historyFilter.start&&historyFilter.end&&historyFilter.start>historyFilter.end?'<p class="err hs-empty" role="alert">The end date must be on or after the start date.</p>':
-      rows?'<div class="scroll"><table class="hist hs-table" role="table"><thead><tr><th class="lbl">'+T('hs.time')+'</th><th class="lbl">'+T('hs.cust')+'</th><th class="lbl">'+T('hs.bean')+'</th><th class="lbl">'+T('hs.dripper')+'</th><th class="lbl">'+T('hs.barista')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="cap hs-empty">'+(eligible.length?'No recipes match these filters.':T('hs.empty'))+'</p>');
+      rows?'<div class="scroll"><table class="hist hs-table" role="table"><thead><tr><th class="lbl">'+T('hs.time')+'</th><th class="lbl">'+T('hs.cust')+'</th><th class="lbl">'+T('hs.bean')+'</th><th class="lbl">'+T('hs.dripper')+'</th><th class="lbl">'+T('rc.drip.type')+'</th><th class="lbl">'+T('hs.barista')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="cap hs-empty">'+(eligible.length?'No recipes match these filters.':T('hs.empty'))+'</p>');
 };
 
 /* ---------- Admin ---------- */
@@ -4362,13 +4369,14 @@ app.addEventListener('click',async e=>{
      if(D.account&&!W.editId)W.barista=D.account.name;
      if(!(+W.recipe.dose>0)){toast('Enter the coffee dose before saving');return;}
      if(!W.barista.trim()&&(!D.account||!W.editId)){toast('Enter the barista name before saving');return;}
+     const dripType=DRIP_TYPES.has(W.dripType)?W.dripType:'';
      if(W.editId){const s=D.S.snaps.find(x=>x.id===W.editId);if(!s){toast('This saved recipe no longer exists');W.editId=null;render();return;}
-       const old=clone(s);Object.assign(s,{customer:W.customer.trim(),barista:W.barista.trim(),dripper:W.dripper,bean:clone(Object.assign({},b,{sample:undefined})),photos:{},recipe:clone(W.recipe),std:clone(STD[W.dripper]),
+       const old=clone(s);Object.assign(s,{customer:W.customer.trim(),barista:W.barista.trim(),dripper:W.dripper,dripType,bean:clone(Object.assign({},b,{sample:undefined})),photos:{},recipe:clone(W.recipe),std:clone(STD[W.dripper]),
          brew:clone(W.brew),show:clone(W.show||{}),notes:W.notes.slice(),message:W.message.trim(),profile:clone(W.profile),updatedAt:Date.now()});
        s.payload=await D.makePayload(s);if(!s.key)s.key=await D.hashKey(s.payload);
        const ok=await doSave(D.T('ed.ok'),()=>{Object.keys(s).forEach(k=>delete s[k]);Object.assign(s,old);render();});
        if(ok){resultId=s.id;W=null;render();window.scrollTo(0,0);}break;}
-     const snap={id:D.newId(),createdAt:Date.now(),customer:W.customer.trim(),barista:W.barista.trim(),ownerUsername:D.account?.username,dripper:W.dripper,
+     const snap={id:D.newId(),createdAt:Date.now(),customer:W.customer.trim(),barista:W.barista.trim(),ownerUsername:D.account?.username,dripper:W.dripper,dripType,
        bean:clone(Object.assign({},b,{sample:undefined})),photos:{},recipe:clone(W.recipe),std:clone(STD[W.dripper]),
        brew:clone(W.brew),show:clone(W.show||{}),notes:W.notes.slice(),message:W.message.trim(),profile:clone(W.profile)};
      snap.payload=await D.makePayload(snap);snap.key=await D.hashKey(snap.payload);
